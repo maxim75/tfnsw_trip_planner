@@ -1,0 +1,348 @@
+{
+ "version": "10.6.21.17",
+ "systemMessages": [],
+ "locations": [
+  {
+   "id": "200812",
+   "isGlobalId": true,
+   "name": "Railway Square, Sydney",
+   "disassembledName": "Railway Square",
+   "coord": [
+    -33.883656,
+    151.203538
+   ],
+   "type": "stop",
+   "matchQuality": 100000,
+   "isBest": true,
+   "parent": {
+    "id": "placeID:95301001:1",
+    "name": "Sydney",
+    "type": "locality"
+   },
+   "assignedStops": [
+    {
+     "id": "200812",
+     "isGlobalId": true,
+     "name": "Railway Square, Sydney",
+     "disassembledName": "Railway Square",
+     "type": "stop",
+     "coord": [
+      -33.883656,
+      151.203538
+     ],
+     "parent": {
+      "name": "Sydney",
+      "type": "locality"
+     },
+     "connectingMode": 100,
+     "properties": {
+      "stopId": "10102501"
+     },
+     "modes": [
+      5,
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "stopId": "10102501"
+   }
+  }
+ ],
+ "stopEvents": [
+  {
+   "realtimeStatus": [
+    "MONITORED"
+   ],
+   "isRealtimeControlled": true,
+   "location": {
+    "id": "200063",
+    "isGlobalId": true,
+    "name": "Central Station, Railway Square, Stand L, Sydney",
+    "disassembledName": "Central Station, Railway Square, Stand L, Sydney",
+    "type": "platform",
+    "coord": [
+     -33.883859,
+     151.203116
+    ],
+    "properties": {
+     "occupancy": "MANY_SEATS",
+     "stopId": "10102501",
+     "area": "10",
+     "platform": "L",
+     "platformName": "Central Station, Railway Square, Stand L",
+     "plannedPlatformName": "Central Station, Railway Square, Stand L"
+    },
+    "parent": {
+     "id": "200812",
+     "isGlobalId": true,
+     "name": "Central Station, Railway Square, Stand L, Sydney",
+     "disassembledName": "Central Station, Railway Square, Stand L",
+     "type": "stop",
+     "parent": {
+      "name": "Sydney",
+      "type": "locality"
+     },
+     "properties": {
+      "stopId": "10102501"
+     }
+    }
+   },
+   "departureTimePlanned": "2026-12-08T19:32:00Z",
+   "departureTimeBaseTimetable": "2026-12-08T19:32:00Z",
+   "departureTimeEstimated": "2026-12-08T19:34:30Z",
+   "transportation": {
+    "id": "nsw:74422: :H:sj2",
+    "name": "Sydney Buses Network 422",
+    "disassembledName": "422",
+    "number": "422",
+    "description": "Central Pitt St to Kogarah",
+    "product": {
+     "id": 5,
+     "class": 5,
+     "name": "Sydney Buses Network",
+     "iconId": 5
+    },
+    "operator": {
+     "id": "2459",
+     "name": "Transit Systems"
+    },
+    "destination": {
+     "id": "10101336",
+     "name": "Kogarah Station",
+     "type": "stop"
+    },
+    "properties": {
+     "isTTB": true,
+     "tripCode": 147,
+     "lineDisplay": "LINE",
+     "globalId": "3002",
+     "OperatorURL": "http://transportnsw.info",
+     "gtfsTripId": "3002.nsw-74-422.1.TA.246.sj2",
+     "attributes": [
+      "AVM_LOWFLOORVEHICLE"
+     ]
+    },
+    "origin": {
+     "id": "10111083",
+     "name": "Pitt St opp Barlow St, Haymarket",
+     "type": "stop"
+    },
+    "iconId": 5
+   },
+   "properties": {
+    "WheelchairAccess": "true",
+    "RealtimeTripId": "2618621",
+    "AVMSTripID": "2618621",
+    "pbyb": "1",
+    "AVMLowFloorVeh": "1"
+   }
+  },
+  {
+   "realtimeStatus": [
+    "MONITORED"
+   ],
+   "isRealtimeControlled": true,
+   "location": {
+    "id": "200017",
+    "isGlobalId": true,
+    "name": "Central Station, Railway Square, Stand J, Sydney",
+    "disassembledName": "Central Station, Railway Square, Stand J, Sydney",
+    "type": "platform",
+    "coord": [
+     -33.88316,
+     151.203557
+    ],
+    "properties": {
+     "occupancy": "FEW_SEATS",
+     "stopId": "10102501",
+     "area": "11",
+     "platform": "J",
+     "platformName": "Central Station, Railway Square, Stand J",
+     "plannedPlatformName": "Central Station, Railway Square, Stand J"
+    },
+    "parent": {
+     "id": "200812",
+     "isGlobalId": true,
+     "name": "Central Station, Railway Square, Stand J, Sydney",
+     "disassembledName": "Central Station, Railway Square, Stand J",
+     "type": "stop",
+     "parent": {
+      "name": "Sydney",
+      "type": "locality"
+     },
+     "properties": {
+      "stopId": "10102501"
+     }
+    }
+   },
+   "departureTimePlanned": "2026-12-08T19:44:00Z",
+   "departureTimeBaseTimetable": "2026-12-08T19:44:00Z",
+   "departureTimeEstimated": "2026-12-08T19:45:06Z",
+   "transportation": {
+    "id": "nsw:74428: :R:sj2",
+    "name": "Sydney Buses Network 428",
+    "disassembledName": "428",
+    "number": "428",
+    "description": "Canterbury to City Martin Place",
+    "product": {
+     "id": 5,
+     "class": 5,
+     "name": "Sydney Buses Network",
+     "iconId": 5
+    },
+    "operator": {
+     "id": "2459",
+     "name": "Transit Systems"
+    },
+    "destination": {
+     "id": "10141176",
+     "name": "Martin Place",
+     "type": "stop"
+    },
+    "properties": {
+     "isTTB": true,
+     "tripCode": 13,
+     "lineDisplay": "LINE",
+     "globalId": "3002",
+     "OperatorURL": "http://transportnsw.info",
+     "gtfsTripId": "3002.nsw-74-428.1.TA.72.sj2",
+     "attributes": [
+      "AVM_LOWFLOORVEHICLE"
+     ]
+    },
+    "origin": {
+     "id": "10101395",
+     "name": "Canterbury Station, Canterbury",
+     "type": "stop"
+    },
+    "iconId": 5
+   },
+   "properties": {
+    "WheelchairAccess": "true",
+    "RealtimeTripId": "2756941",
+    "AVMSTripID": "2756941",
+    "pbyb": "1",
+    "AVMLowFloorVeh": "1"
+   }
+  },
+  {
+   "isCancelled": true,
+   "realtimeStatus": [
+    "TRIP_CANCELLED",
+    "MONITORED"
+   ],
+   "isRealtimeControlled": true,
+   "location": {
+    "id": "200064",
+    "isGlobalId": true,
+    "name": "Central Station, Railway Square, Stand M, Sydney",
+    "disassembledName": "Central Station, Railway Square, Stand M, Sydney",
+    "type": "platform",
+    "coord": [
+     -33.88367,
+     151.203377
+    ],
+    "properties": {
+     "realtimeStatus": [
+      "TRIP_CANCELLED"
+     ],
+     "stopId": "10102501",
+     "area": "10",
+     "platform": "M",
+     "platformName": "Central Station, Railway Square, Stand M",
+     "plannedPlatformName": "Central Station, Railway Square, Stand M"
+    },
+    "parent": {
+     "id": "200812",
+     "isGlobalId": true,
+     "name": "Central Station, Railway Square, Stand M, Sydney",
+     "disassembledName": "Central Station, Railway Square, Stand M",
+     "type": "stop",
+     "parent": {
+      "name": "Sydney",
+      "type": "locality"
+     },
+     "properties": {
+      "stopId": "10102501"
+     }
+    }
+   },
+   "departureTimePlanned": "2026-12-08T19:46:00Z",
+   "departureTimeBaseTimetable": "2026-12-08T19:46:00Z",
+   "transportation": {
+    "id": "nsw:17501: :H:sj2",
+    "name": "Sydney Buses Network 501",
+    "disassembledName": "501",
+    "number": "501",
+    "description": "Central Pitt St to West Ryde",
+    "product": {
+     "id": 5,
+     "class": 5,
+     "name": "Sydney Buses Network",
+     "iconId": 5
+    },
+    "operator": {
+     "id": "2507",
+     "name": "Busways North West"
+    },
+    "destination": {
+     "id": "10101201",
+     "name": "West Ryde Station - Ryedale Rd",
+     "type": "stop"
+    },
+    "properties": {
+     "isTTB": true,
+     "tripCode": 219,
+     "lineDisplay": "LINE",
+     "globalId": "3002",
+     "OperatorURL": "http://transportnsw.info",
+     "gtfsTripId": "3002.nsw-17-501.1.TA.252.sj2"
+    },
+    "origin": {
+     "id": "10111083",
+     "name": "Pitt St opp Barlow St, Haymarket",
+     "type": "stop"
+    },
+    "iconId": 5
+   },
+   "infos": [
+    {
+     "timestamps": {
+      "creation": "2025-09-23T03:20:00Z"
+     },
+     "priority": "normal",
+     "id": "ems-59309",
+     "version": 407,
+     "type": "lineInfo",
+     "properties": {
+      "publisher": "ems.comm.addinfo",
+      "infoType": "lineInfo",
+      "smsText": "Bus stop closure, Ultimo",
+      "speechText": "Due to the Powerhouse Museum upgrade, this stop will be closed until the upgrade is complete.\n\nRoute 501 bus services will not stop at this location during the closure period. Please check signage and use alternative nearby stops."
+     },
+     "infoLinks": [
+      {
+       "urlText": "Bus stop closure, Ultimo",
+       "url": "https://transportnsw.info/alerts/details#/ems-59309",
+       "content": "<div>\n<div>From 6 October 2025, due to the Powerhouse Museum upgrade, this stop will be closed until the upgrade is complete.</div>\n<div><br />Route 501 bus services will not stop at this location during the closure period. Please check signage and use alternative nearby stops.<br /><br /><strong>Closed stops:</strong></div>\n<ul>\n<li>Powerhouse Museum, Harris St (Stop ID 200712)</li>\n</ul>\n</div>",
+       "subtitle": "Bus stop closure, Ultimo",
+       "smsText": "Bus stop closure, Ultimo",
+       "speechText": "Due to the Powerhouse Museum upgrade, this stop will be closed until the upgrade is complete.\n\nRoute 501 bus services will not stop at this location during the closure period. Please check signage and use alternative nearby stops."
+      }
+     ],
+     "urlText": "Bus stop closure, Ultimo",
+     "url": "https://transportnsw.info/alerts/details#/ems-59309",
+     "content": "<div>\n<div>From 6 October 2025, due to the Powerhouse Museum upgrade, this stop will be closed until the upgrade is complete.</div>\n<div><br />Route 501 bus services will not stop at this location during the closure period. Please check signage and use alternative nearby stops.<br /><br /><strong>Closed stops:</strong></div>\n<ul>\n<li>Powerhouse Museum, Harris St (Stop ID 200712)</li>\n</ul>\n</div>",
+     "subtitle": "Bus stop closure, Ultimo"
+    }
+   ],
+   "properties": {
+    "WheelchairAccess": "true",
+    "RealtimeTripId": "2644137",
+    "AVMSTripID": "2644137",
+    "pbyb": "1"
+   }
+  }
+ ]
+}

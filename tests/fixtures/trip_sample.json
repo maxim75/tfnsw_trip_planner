@@ -1,0 +1,1977 @@
+{
+ "version": "10.6.21.17",
+ "systemMessages": [
+  {
+   "type": "warning",
+   "module": "BROKER",
+   "code": -10015,
+   "text": "itp",
+   "subType": "itp-monomodal"
+  }
+ ],
+ "journeys": [
+  {
+   "rating": 0,
+   "isAdditional": false,
+   "interchanges": 0,
+   "legs": [
+    {
+     "duration": 1080,
+     "isRealtimeControlled": true,
+     "realtimeStatus": [
+      "MONITORED"
+     ],
+     "origin": {
+      "isGlobalId": true,
+      "id": "200017",
+      "name": "Central Station, Railway Square, Stand J, Sydney",
+      "disassembledName": "Central Station, Railway Square, Stand J",
+      "type": "platform",
+      "coord": [
+       -33.88316,
+       151.203557
+      ],
+      "niveau": 0,
+      "parent": {
+       "isGlobalId": true,
+       "id": "200812",
+       "name": "Central Station, Railway Square, Stand J, Sydney",
+       "disassembledName": "Central Station, Railway Square, Stand J",
+       "type": "stop",
+       "parent": {
+        "id": "placeID:95301001:1",
+        "name": "Sydney",
+        "type": "locality"
+       },
+       "properties": {
+        "stopId": "10102501"
+       },
+       "coord": [
+        -33.883656,
+        151.203538
+       ],
+       "niveau": 0
+      },
+      "departureTimeBaseTimetable": "2026-12-08T19:38:00Z",
+      "departureTimePlanned": "2026-12-08T19:38:00Z",
+      "departureTimeEstimated": "2026-12-08T19:36:18Z",
+      "properties": {
+       "WheelchairAccess": "true",
+       "AREA_NIVEAU_DIVA": "0",
+       "pbyb": "1",
+       "stoppingPointPlanned": "Central Station, Railway Square, Stand J",
+       "occupancy": "MANY_SEATS",
+       "area": "11",
+       "platform": "J",
+       "platformName": "Central Station, Railway Square, Stand J",
+       "plannedPlatformName": "Central Station, Railway Square, Stand J",
+       "accessArray": [
+        {
+         "stoppointAccess": {
+          "equipment": 0,
+          "maxWeight": 0,
+          "distanceTrack": 0,
+          "lengthAvail": 0,
+          "widthAvail": 0,
+          "attributes": 0,
+          "stepFromStreet": 0
+         }
+        }
+       ]
+      },
+      "modes": [
+       5,
+       11
+      ]
+     },
+     "destination": {
+      "isGlobalId": true,
+      "id": "202212",
+      "name": "Bondi Junction Station, Grafton St, Stand S, Bondi Junction",
+      "disassembledName": "Bondi Junction Station, Grafton St, Stand S",
+      "type": "platform",
+      "coord": [
+       -33.890746,
+       151.247879
+      ],
+      "niveau": 0,
+      "parent": {
+       "isGlobalId": true,
+       "id": "202210",
+       "name": "Bondi Junction Station, Grafton St, Stand S, Bondi Junction",
+       "disassembledName": "Bondi Junction Station, Grafton St, Stand S",
+       "type": "stop",
+       "parent": {
+        "id": "placeID:95361003:1",
+        "name": "Bondi Junction",
+        "type": "locality"
+       },
+       "properties": {
+        "stopId": "10101109"
+       },
+       "coord": [
+        -33.891197,
+        151.248377
+       ],
+       "niveau": 0
+      },
+      "arrivalTimeBaseTimetable": "2026-12-08T20:02:00Z",
+      "arrivalTimePlanned": "2026-12-08T20:02:00Z",
+      "arrivalTimeEstimated": "2026-12-08T19:54:18Z",
+      "properties": {
+       "WheelchairAccess": "true",
+       "AREA_NIVEAU_DIVA": "0",
+       "AREA_NIVEAU_GIS": "0.00",
+       "stoppingPointPlanned": "Bondi Junction Station, Grafton St, Stand S",
+       "occupancy": "MANY_SEATS",
+       "area": "26",
+       "platform": "S",
+       "platformName": "Bondi Junction Station, Grafton St, Stand S",
+       "plannedPlatformName": "Bondi Junction Station, Grafton St, Stand S",
+       "accessArray": [
+        {
+         "stoppointAccess": {
+          "height": 780,
+          "equipment": 0,
+          "maxWeight": 0,
+          "distanceTrack": 0,
+          "lengthAvail": 0,
+          "widthAvail": 0,
+          "attributes": 0
+         }
+        }
+       ]
+      },
+      "modes": [
+       1,
+       5,
+       11
+      ]
+     },
+     "transportation": {
+      "id": "nsw:74440: :H:sj2",
+      "name": "Sydney Buses Network 440",
+      "disassembledName": "440",
+      "number": "440",
+      "description": "Rozelle to Bondi Junction",
+      "product": {
+       "id": 5,
+       "class": 5,
+       "name": "Sydney Buses Network",
+       "iconId": 5
+      },
+      "operator": {
+       "id": "2459",
+       "name": "Transit Systems"
+      },
+      "destination": {
+       "id": "10101109",
+       "name": "Grafton Street Bondi Jct",
+       "type": "stop"
+      },
+      "properties": {
+       "isTTB": true,
+       "tripCode": 231,
+       "timetablePeriod": "NSW JP",
+       "lineDisplay": "LINE",
+       "globalId": "3002",
+       "AVMSTripID": "2037329",
+       "RealtimeTripId": "2037329",
+       "OperatorURL": "http://transportnsw.info",
+       "gtfsTripId": "3002.nsw-74-440.1.TA.232.sj2",
+       "attributes": [
+        "AVM_LOWFLOORVEHICLE",
+        "PLAN_LOWFLOORVEHICLE",
+        "PLAN_WHEELCHAIRACCESS"
+       ]
+      },
+      "iconId": 5
+     },
+     "stopSequence": [
+      {
+       "isGlobalId": true,
+       "id": "200017",
+       "name": "Central Station, Railway Square, Stand J, Sydney",
+       "disassembledName": "Central Station, Railway Square, Stand J",
+       "type": "platform",
+       "coord": [
+        -33.88316,
+        151.203557
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "200812",
+        "name": "Central Station, Railway Square, Stand J, Sydney",
+        "disassembledName": "Central Station, Railway Square, Stand J",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301001:1",
+         "name": "Sydney",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10102501"
+        },
+        "coord": [
+         -33.883656,
+         151.203538
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Central Station, Railway Square, Stand J",
+        "occupancy": "MANY_SEATS",
+        "area": "11",
+        "platform": "J",
+        "platformName": "Central Station, Railway Square, Stand J",
+        "plannedPlatformName": "Central Station, Railway Square, Stand J",
+        "accessArray": [
+         {
+          "stoppointAccess": {
+           "equipment": 0,
+           "maxWeight": 0,
+           "distanceTrack": 0,
+           "lengthAvail": 0,
+           "widthAvail": 0,
+           "attributes": 0,
+           "stepFromStreet": 0
+          }
+         }
+        ]
+       },
+       "departureTimePlanned": "2026-12-08T19:38:00Z",
+       "departureTimeEstimated": "2026-12-08T19:36:18Z",
+       "modes": [
+        5,
+        11
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "200053",
+       "name": "Central Station, Eddy Ave, Stand C, Sydney",
+       "disassembledName": "Central Station, Eddy Ave, Stand C",
+       "type": "platform",
+       "coord": [
+        -33.882127,
+        151.207147
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "200060",
+        "name": "Central Station, Eddy Ave, Stand C, Sydney",
+        "disassembledName": "Central Station, Eddy Ave, Stand C",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301001:1",
+         "name": "Sydney",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10101100"
+        },
+        "coord": [
+         -33.884024,
+         151.206203
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Central Station, Eddy Ave, Stand C",
+        "occupancy": "MANY_SEATS",
+        "area": "18",
+        "platform": "C",
+        "platformName": "Central Station, Eddy Ave, Stand C",
+        "plannedPlatformName": "Central Station, Eddy Ave, Stand C",
+        "accessArray": [
+         {
+          "stoppointAccess": {
+           "equipment": 0,
+           "maxWeight": 0,
+           "distanceTrack": 0,
+           "lengthAvail": 0,
+           "widthAvail": 0,
+           "attributes": 0,
+           "stepFromStreet": 0
+          }
+         }
+        ]
+       },
+       "arrivalTimePlanned": "2026-12-08T19:40:00Z",
+       "departureTimePlanned": "2026-12-08T19:40:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:37:24Z",
+       "departureTimeEstimated": "2026-12-08T19:38:12Z",
+       "modes": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        11
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "2000319",
+       "name": "Wentworth Ave after Elizabeth St, Sydney",
+       "disassembledName": "Wentworth Ave after Elizabeth St",
+       "type": "platform",
+       "coord": [
+        -33.878891,
+        151.210077
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G2000319",
+        "name": "Wentworth Ave after Elizabeth St, Sydney",
+        "disassembledName": "Wentworth Ave after Elizabeth St",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301001:1",
+         "name": "Sydney",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111072"
+        },
+        "coord": [
+         -33.878891,
+         151.210077
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "stoppingPointPlanned": "Wentworth Ave after Elizabeth St",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G2000319",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Wentworth Ave after Elizabeth St",
+        "plannedPlatformName": "Wentworth Ave after Elizabeth St"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:44:00Z",
+       "departureTimePlanned": "2026-12-08T19:44:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:40:18Z",
+       "departureTimeEstimated": "2026-12-08T19:40:54Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "201055",
+       "name": "Oxford St opp Brisbane St, Darlinghurst",
+       "disassembledName": "Oxford St opp Brisbane St",
+       "type": "platform",
+       "coord": [
+        -33.877503,
+        151.21326
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G201055",
+        "name": "Oxford St opp Brisbane St, Darlinghurst",
+        "disassembledName": "Oxford St opp Brisbane St",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301009:1",
+         "name": "Darlinghurst",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111165"
+        },
+        "coord": [
+         -33.877512,
+         151.213261
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St opp Brisbane St",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G201055",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Oxford St opp Brisbane St",
+        "plannedPlatformName": "Oxford St opp Brisbane St"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:46:00Z",
+       "departureTimePlanned": "2026-12-08T19:46:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:42:24Z",
+       "departureTimeEstimated": "2026-12-08T19:42:54Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "201058",
+       "name": "Oxford St at Palmer St, Darlinghurst",
+       "disassembledName": "Oxford St at Palmer St",
+       "type": "platform",
+       "coord": [
+        -33.87957,
+        151.215771
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G201058",
+        "name": "Oxford St at Palmer St, Darlinghurst",
+        "disassembledName": "Oxford St at Palmer St",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301009:1",
+         "name": "Darlinghurst",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111167"
+        },
+        "coord": [
+         -33.879579,
+         151.215782
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St at Palmer St",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G201058",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Oxford St at Palmer St",
+        "plannedPlatformName": "Oxford St at Palmer St"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:48:00Z",
+       "departureTimePlanned": "2026-12-08T19:48:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:43:18Z",
+       "departureTimeEstimated": "2026-12-08T19:43:42Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "201061",
+       "name": "Taylor Square, Oxford St, Stand D, Darlinghurst",
+       "disassembledName": "Taylor Square, Oxford St, Stand D",
+       "type": "platform",
+       "coord": [
+        -33.88078,
+        151.217527
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G201061",
+        "name": "Taylor Square, Oxford St, Stand D, Darlinghurst",
+        "disassembledName": "Taylor Square, Oxford St, Stand D",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301009:1",
+         "name": "Darlinghurst",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111170"
+        },
+        "coord": [
+         -33.880659,
+         151.216872
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Taylor Square, Oxford St, Stand D",
+        "occupancy": "MANY_SEATS",
+        "area": "13",
+        "platform": "D",
+        "platformName": "Taylor Square, Oxford St, Stand D",
+        "plannedPlatformName": "Taylor Square, Oxford St, Stand D",
+        "accessArray": [
+         {
+          "stoppointAccess": {
+           "height": 780,
+           "equipment": 0,
+           "maxWeight": 0,
+           "distanceTrack": 0,
+           "lengthAvail": 0,
+           "widthAvail": 0,
+           "attributes": 0
+          }
+         }
+        ]
+       },
+       "arrivalTimePlanned": "2026-12-08T19:49:00Z",
+       "departureTimePlanned": "2026-12-08T19:49:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:44:12Z",
+       "departureTimeEstimated": "2026-12-08T19:44:48Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202197",
+       "name": "Oxford St at West St, Paddington",
+       "disassembledName": "Oxford St at West St",
+       "type": "platform",
+       "coord": [
+        -33.882199,
+        151.220038
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202197",
+        "name": "Oxford St at West St, Paddington",
+        "disassembledName": "Oxford St at West St",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301021:1",
+         "name": "Paddington",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111566"
+        },
+        "coord": [
+         -33.882236,
+         151.219997
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St at West St",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G202197",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Oxford St at West St",
+        "plannedPlatformName": "Oxford St at West St"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:50:00Z",
+       "departureTimePlanned": "2026-12-08T19:50:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:45:24Z",
+       "departureTimeEstimated": "2026-12-08T19:45:48Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202159",
+       "name": "Oxford St at Glenmore Rd, Paddington",
+       "disassembledName": "Oxford St at Glenmore Rd",
+       "type": "platform",
+       "coord": [
+        -33.883665,
+        151.221936
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202159",
+        "name": "Oxford St at Glenmore Rd, Paddington",
+        "disassembledName": "Oxford St at Glenmore Rd",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301021:1",
+         "name": "Paddington",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111536"
+        },
+        "coord": [
+         -33.883665,
+         151.221936
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St at Glenmore Rd",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G202159",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Oxford St at Glenmore Rd",
+        "plannedPlatformName": "Oxford St at Glenmore Rd"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:51:00Z",
+       "departureTimePlanned": "2026-12-08T19:51:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:46:06Z",
+       "departureTimeEstimated": "2026-12-08T19:46:30Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202160",
+       "name": "Oxford St opp Victoria Barracks, Paddington",
+       "disassembledName": "Oxford St opp Victoria Barracks",
+       "type": "platform",
+       "coord": [
+        -33.884421,
+        151.224069
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202160",
+        "name": "Oxford St opp Victoria Barracks, Paddington",
+        "disassembledName": "Oxford St opp Victoria Barracks",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301021:1",
+         "name": "Paddington",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111534"
+        },
+        "coord": [
+         -33.884538,
+         151.224085
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St opp Victoria Barracks",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G202160",
+        "area": "0",
+        "platform": "X2",
+        "platformName": "Oxford St opp Victoria Barracks",
+        "plannedPlatformName": "Oxford St opp Victoria Barracks"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:52:00Z",
+       "departureTimePlanned": "2026-12-08T19:52:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:46:42Z",
+       "departureTimeEstimated": "2026-12-08T19:47:00Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202161",
+       "name": "Oxford St opp Paddington Town Hall, Paddington",
+       "disassembledName": "Oxford St opp Paddington Town Hall",
+       "type": "platform",
+       "coord": [
+        -33.884897,
+        151.22594
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202161",
+        "name": "Oxford St opp Paddington Town Hall, Paddington",
+        "disassembledName": "Oxford St opp Paddington Town Hall",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301021:1",
+         "name": "Paddington",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111538"
+        },
+        "coord": [
+         -33.884897,
+         151.22594
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St opp Paddington Town Hall",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G202161",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Oxford St opp Paddington Town Hall",
+        "plannedPlatformName": "Oxford St opp Paddington Town Hall"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:52:00Z",
+       "departureTimePlanned": "2026-12-08T19:52:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:47:06Z",
+       "departureTimeEstimated": "2026-12-08T19:47:24Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202162",
+       "name": "Oxford St after William St, Paddington",
+       "disassembledName": "Oxford St after William St",
+       "type": "platform",
+       "coord": [
+        -33.886321,
+        151.229337
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202162",
+        "name": "Oxford St after William St, Paddington",
+        "disassembledName": "Oxford St after William St",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95301021:1",
+         "name": "Paddington",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111539"
+        },
+        "coord": [
+         -33.886322,
+         151.229327
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St after William St",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G202162",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Oxford St after William St",
+        "plannedPlatformName": "Oxford St after William St"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:54:00Z",
+       "departureTimePlanned": "2026-12-08T19:54:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:47:54Z",
+       "departureTimeEstimated": "2026-12-08T19:48:18Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202511",
+       "name": "The Light Brigade Hotel, Oxford St, Woollahra",
+       "disassembledName": "The Light Brigade Hotel, Oxford St",
+       "type": "platform",
+       "coord": [
+        -33.888696,
+        151.232318
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202511",
+        "name": "The Light Brigade Hotel, Oxford St, Woollahra",
+        "disassembledName": "The Light Brigade Hotel, Oxford St",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95365009:1",
+         "name": "Woollahra",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111723"
+        },
+        "coord": [
+         -33.888696,
+         151.232318
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "The Light Brigade Hotel, Oxford St",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G202511",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "The Light Brigade Hotel, Oxford St",
+        "plannedPlatformName": "The Light Brigade Hotel, Oxford St"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:55:00Z",
+       "departureTimePlanned": "2026-12-08T19:55:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:48:48Z",
+       "departureTimeEstimated": "2026-12-08T19:49:18Z",
+       "modes": [
+        5
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202512",
+       "name": "Oxford St at Victoria Ave, Woollahra",
+       "disassembledName": "Oxford St at Victoria Ave",
+       "type": "platform",
+       "coord": [
+        -33.890036,
+        151.235269
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202512",
+        "name": "Oxford St at Victoria Ave, Woollahra",
+        "disassembledName": "Oxford St at Victoria Ave",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95365009:1",
+         "name": "Woollahra",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111724"
+        },
+        "coord": [
+         -33.890056,
+         151.235237
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St at Victoria Ave",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G202512",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Oxford St at Victoria Ave",
+        "plannedPlatformName": "Oxford St at Victoria Ave"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:56:00Z",
+       "departureTimePlanned": "2026-12-08T19:56:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:49:48Z",
+       "departureTimeEstimated": "2026-12-08T19:50:06Z",
+       "modes": [
+        5,
+        11
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202238",
+       "name": "Oxford St at Nelson St, Bondi Junction",
+       "disassembledName": "Oxford St at Nelson St",
+       "type": "platform",
+       "coord": [
+        -33.8904,
+        151.243022
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202238",
+        "name": "Oxford St at Nelson St, Bondi Junction",
+        "disassembledName": "Oxford St at Nelson St",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95361003:1",
+         "name": "Bondi Junction",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111581"
+        },
+        "coord": [
+         -33.8904,
+         151.243022
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St at Nelson St",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G202238",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Oxford St at Nelson St",
+        "plannedPlatformName": "Oxford St at Nelson St"
+       },
+       "arrivalTimePlanned": "2026-12-08T19:59:00Z",
+       "departureTimePlanned": "2026-12-08T19:59:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:52:12Z",
+       "departureTimeEstimated": "2026-12-08T19:52:36Z",
+       "modes": [
+        5,
+        11
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202239",
+       "name": "Oxford St opp Denison St, Bondi Junction",
+       "disassembledName": "Oxford St opp Denison St",
+       "type": "platform",
+       "coord": [
+        -33.891162,
+        151.24549
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202239",
+        "name": "Oxford St opp Denison St, Bondi Junction",
+        "disassembledName": "Oxford St opp Denison St",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95361003:1",
+         "name": "Bondi Junction",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111582"
+        },
+        "coord": [
+         -33.891162,
+         151.24549
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St opp Denison St",
+        "occupancy": "MANY_SEATS",
+        "areaGid": "G202239",
+        "area": "0",
+        "platform": "X1",
+        "platformName": "Oxford St opp Denison St",
+        "plannedPlatformName": "Oxford St opp Denison St"
+       },
+       "arrivalTimePlanned": "2026-12-08T20:00:00Z",
+       "departureTimePlanned": "2026-12-08T20:00:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:52:48Z",
+       "departureTimeEstimated": "2026-12-08T19:53:12Z",
+       "modes": [
+        5,
+        11
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202240",
+       "name": "Oxford St at Newland St, Bondi Junction",
+       "disassembledName": "Oxford St at Newland St",
+       "type": "platform",
+       "coord": [
+        -33.891645,
+        151.247135
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "G202240",
+        "name": "Oxford St at Newland St, Bondi Junction",
+        "disassembledName": "Oxford St at Newland St",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95361003:1",
+         "name": "Bondi Junction",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10111583"
+        },
+        "coord": [
+         -33.891646,
+         151.247124
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "pbyb": "1",
+        "stoppingPointPlanned": "Oxford St at Newland St",
+        "occupancy": "MANY_SEATS",
+        "area": "1",
+        "platform": "X1",
+        "platformName": "Oxford St at Newland St",
+        "plannedPlatformName": "Oxford St at Newland St",
+        "accessArray": [
+         {
+          "stoppointAccess": {
+           "height": 780,
+           "equipment": 0,
+           "maxWeight": 0,
+           "lengthAvail": 0,
+           "widthAvail": 0,
+           "attributes": 0
+          }
+         }
+        ]
+       },
+       "arrivalTimePlanned": "2026-12-08T20:01:00Z",
+       "departureTimePlanned": "2026-12-08T20:01:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:53:24Z",
+       "departureTimeEstimated": "2026-12-08T19:53:54Z",
+       "modes": [
+        5,
+        11
+       ]
+      },
+      {
+       "isGlobalId": true,
+       "id": "202212",
+       "name": "Bondi Junction Station, Grafton St, Stand S, Bondi Junction",
+       "disassembledName": "Bondi Junction Station, Grafton St, Stand S",
+       "type": "platform",
+       "coord": [
+        -33.890746,
+        151.247879
+       ],
+       "niveau": 0,
+       "parent": {
+        "isGlobalId": true,
+        "id": "202210",
+        "name": "Bondi Junction Station, Grafton St, Stand S, Bondi Junction",
+        "disassembledName": "Bondi Junction Station, Grafton St, Stand S",
+        "type": "stop",
+        "parent": {
+         "id": "placeID:95361003:1",
+         "name": "Bondi Junction",
+         "type": "locality"
+        },
+        "properties": {
+         "stopId": "10101109"
+        },
+        "coord": [
+         -33.891197,
+         151.248377
+        ],
+        "niveau": 0
+       },
+       "properties": {
+        "WheelchairAccess": "true",
+        "AREA_NIVEAU_DIVA": "0",
+        "AREA_NIVEAU_GIS": "0.00",
+        "stoppingPointPlanned": "Bondi Junction Station, Grafton St, Stand S",
+        "occupancy": "MANY_SEATS",
+        "area": "26",
+        "platform": "S",
+        "platformName": "Bondi Junction Station, Grafton St, Stand S",
+        "plannedPlatformName": "Bondi Junction Station, Grafton St, Stand S",
+        "accessArray": [
+         {
+          "stoppointAccess": {
+           "height": 780,
+           "equipment": 0,
+           "maxWeight": 0,
+           "distanceTrack": 0,
+           "lengthAvail": 0,
+           "widthAvail": 0,
+           "attributes": 0
+          }
+         }
+        ]
+       },
+       "arrivalTimePlanned": "2026-12-08T20:02:00Z",
+       "arrivalTimeEstimated": "2026-12-08T19:54:18Z",
+       "modes": [
+        1,
+        5,
+        11
+       ]
+      }
+     ],
+     "infos": [],
+     "coords": [
+      [
+       -33.883187,
+       151.203597
+      ],
+      [
+       -33.882972,
+       151.203857
+      ],
+      [
+       -33.882949,
+       151.203887
+      ],
+      [
+       -33.882902,
+       151.203958
+      ],
+      [
+       -33.882866,
+       151.204028
+      ],
+      [
+       -33.882845,
+       151.204077
+      ],
+      [
+       -33.88283,
+       151.204118
+      ],
+      [
+       -33.882755,
+       151.20434
+      ],
+      [
+       -33.882712,
+       151.204451
+      ],
+      [
+       -33.882695,
+       151.204491
+      ],
+      [
+       -33.882671,
+       151.204535
+      ],
+      [
+       -33.882648,
+       151.204572
+      ],
+      [
+       -33.882627,
+       151.204603
+      ],
+      [
+       -33.881796,
+       151.205611
+      ],
+      [
+       -33.881589,
+       151.205846
+      ],
+      [
+       -33.881626,
+       151.205976
+      ],
+      [
+       -33.881661,
+       151.206107
+      ],
+      [
+       -33.881698,
+       151.206215
+      ],
+      [
+       -33.881732,
+       151.206291
+      ],
+      [
+       -33.881804,
+       151.206435
+      ],
+      [
+       -33.882177,
+       151.207097
+      ],
+      [
+       -33.882288,
+       151.207301
+      ],
+      [
+       -33.882398,
+       151.207529
+      ],
+      [
+       -33.882497,
+       151.207725
+      ],
+      [
+       -33.882553,
+       151.207827
+      ],
+      [
+       -33.882649,
+       151.207992
+      ],
+      [
+       -33.882668,
+       151.208038
+      ],
+      [
+       -33.88271,
+       151.208173
+      ],
+      [
+       -33.882716,
+       151.2082
+      ],
+      [
+       -33.882718,
+       151.208223
+      ],
+      [
+       -33.882717,
+       151.208273
+      ],
+      [
+       -33.882705,
+       151.208324
+      ],
+      [
+       -33.882694,
+       151.208354
+      ],
+      [
+       -33.882681,
+       151.208376
+      ],
+      [
+       -33.882672,
+       151.208388
+      ],
+      [
+       -33.88219,
+       151.208487
+      ],
+      [
+       -33.882064,
+       151.208516
+      ],
+      [
+       -33.881863,
+       151.208558
+      ],
+      [
+       -33.881718,
+       151.208582
+      ],
+      [
+       -33.880938,
+       151.208732
+      ],
+      [
+       -33.880756,
+       151.208815
+      ],
+      [
+       -33.880331,
+       151.2089
+      ],
+      [
+       -33.880019,
+       151.208998
+      ],
+      [
+       -33.879775,
+       151.209111
+      ],
+      [
+       -33.879671,
+       151.209311
+      ],
+      [
+       -33.879011,
+       151.210202
+      ],
+      [
+       -33.878825,
+       151.210453
+      ],
+      [
+       -33.878588,
+       151.210753
+      ],
+      [
+       -33.878291,
+       151.211145
+      ],
+      [
+       -33.878223,
+       151.211239
+      ],
+      [
+       -33.8781,
+       151.211366
+      ],
+      [
+       -33.877823,
+       151.21159
+      ],
+      [
+       -33.877519,
+       151.211819
+      ],
+      [
+       -33.877405,
+       151.211881
+      ],
+      [
+       -33.876902,
+       151.212129
+      ],
+      [
+       -33.876925,
+       151.212224
+      ],
+      [
+       -33.876943,
+       151.212288
+      ],
+      [
+       -33.876966,
+       151.212354
+      ],
+      [
+       -33.877013,
+       151.212461
+      ],
+      [
+       -33.877025,
+       151.212484
+      ],
+      [
+       -33.877098,
+       151.212597
+      ],
+      [
+       -33.877177,
+       151.212714
+      ],
+      [
+       -33.877344,
+       151.212913
+      ],
+      [
+       -33.877569,
+       151.213177
+      ],
+      [
+       -33.877671,
+       151.213297
+      ],
+      [
+       -33.878046,
+       151.213754
+      ],
+      [
+       -33.878271,
+       151.214016
+      ],
+      [
+       -33.878395,
+       151.214168
+      ],
+      [
+       -33.878558,
+       151.214376
+      ],
+      [
+       -33.879169,
+       151.215117
+      ],
+      [
+       -33.87964,
+       151.215696
+      ],
+      [
+       -33.879821,
+       151.21592
+      ],
+      [
+       -33.880169,
+       151.216339
+      ],
+      [
+       -33.880526,
+       151.216774
+      ],
+      [
+       -33.88059,
+       151.216862
+      ],
+      [
+       -33.880618,
+       151.216905
+      ],
+      [
+       -33.880676,
+       151.217018
+      ],
+      [
+       -33.880739,
+       151.217159
+      ],
+      [
+       -33.880869,
+       151.217478
+      ],
+      [
+       -33.880894,
+       151.217538
+      ],
+      [
+       -33.880984,
+       151.217806
+      ],
+      [
+       -33.881086,
+       151.218043
+      ],
+      [
+       -33.881098,
+       151.218077
+      ],
+      [
+       -33.881173,
+       151.218241
+      ],
+      [
+       -33.881464,
+       151.218923
+      ],
+      [
+       -33.881538,
+       151.219092
+      ],
+      [
+       -33.881584,
+       151.219181
+      ],
+      [
+       -33.881689,
+       151.219369
+      ],
+      [
+       -33.881894,
+       151.219716
+      ],
+      [
+       -33.881946,
+       151.219784
+      ],
+      [
+       -33.882017,
+       151.219862
+      ],
+      [
+       -33.882213,
+       151.220018
+      ],
+      [
+       -33.882387,
+       151.220157
+      ],
+      [
+       -33.883161,
+       151.220827
+      ],
+      [
+       -33.883218,
+       151.220881
+      ],
+      [
+       -33.883326,
+       151.221007
+      ],
+      [
+       -33.883395,
+       151.221097
+      ],
+      [
+       -33.883456,
+       151.221198
+      ],
+      [
+       -33.883515,
+       151.221319
+      ],
+      [
+       -33.883569,
+       151.221462
+      ],
+      [
+       -33.883629,
+       151.221662
+      ],
+      [
+       -33.883698,
+       151.221924
+      ],
+      [
+       -33.883788,
+       151.222258
+      ],
+      [
+       -33.883846,
+       151.222437
+      ],
+      [
+       -33.883913,
+       151.222618
+      ],
+      [
+       -33.884265,
+       151.223489
+      ],
+      [
+       -33.884489,
+       151.224034
+      ],
+      [
+       -33.884586,
+       151.224272
+      ],
+      [
+       -33.884638,
+       151.224413
+      ],
+      [
+       -33.884707,
+       151.224648
+      ],
+      [
+       -33.884756,
+       151.22485
+      ],
+      [
+       -33.88485,
+       151.225262
+      ],
+      [
+       -33.884883,
+       151.225453
+      ],
+      [
+       -33.884903,
+       151.225606
+      ],
+      [
+       -33.884935,
+       151.225933
+      ],
+      [
+       -33.884968,
+       151.22628
+      ],
+      [
+       -33.884992,
+       151.226485
+      ],
+      [
+       -33.885048,
+       151.226959
+      ],
+      [
+       -33.885069,
+       151.22711
+      ],
+      [
+       -33.885094,
+       151.227239
+      ],
+      [
+       -33.885126,
+       151.227392
+      ],
+      [
+       -33.88515,
+       151.227486
+      ],
+      [
+       -33.885193,
+       151.227606
+      ],
+      [
+       -33.885263,
+       151.227761
+      ],
+      [
+       -33.885336,
+       151.227903
+      ],
+      [
+       -33.8854,
+       151.228019
+      ],
+      [
+       -33.88547,
+       151.228134
+      ],
+      [
+       -33.885547,
+       151.228242
+      ],
+      [
+       -33.8858,
+       151.228568
+      ],
+      [
+       -33.885865,
+       151.228652
+      ],
+      [
+       -33.886116,
+       151.228965
+      ],
+      [
+       -33.886355,
+       151.229299
+      ],
+      [
+       -33.886762,
+       151.229868
+      ],
+      [
+       -33.887112,
+       151.230368
+      ],
+      [
+       -33.887352,
+       151.230718
+      ],
+      [
+       -33.888426,
+       151.231898
+      ],
+      [
+       -33.888443,
+       151.231915
+      ],
+      [
+       -33.888547,
+       151.232035
+      ],
+      [
+       -33.888743,
+       151.232251
+      ],
+      [
+       -33.888959,
+       151.232489
+      ],
+      [
+       -33.889117,
+       151.232674
+      ],
+      [
+       -33.889266,
+       151.232907
+      ],
+      [
+       -33.889328,
+       151.23301
+      ],
+      [
+       -33.889381,
+       151.233153
+      ],
+      [
+       -33.889442,
+       151.233308
+      ],
+      [
+       -33.889661,
+       151.233902
+      ],
+      [
+       -33.889735,
+       151.234129
+      ],
+      [
+       -33.890113,
+       151.235233
+      ],
+      [
+       -33.890158,
+       151.235364
+      ],
+      [
+       -33.890504,
+       151.236404
+      ],
+      [
+       -33.890591,
+       151.236686
+      ],
+      [
+       -33.890639,
+       151.236882
+      ],
+      [
+       -33.890667,
+       151.237023
+      ],
+      [
+       -33.890684,
+       151.237149
+      ],
+      [
+       -33.890691,
+       151.237279
+      ],
+      [
+       -33.890686,
+       151.237413
+      ],
+      [
+       -33.890675,
+       151.237537
+      ],
+      [
+       -33.89064,
+       151.237769
+      ],
+      [
+       -33.890423,
+       151.238924
+      ],
+      [
+       -33.89039,
+       151.239073
+      ],
+      [
+       -33.890361,
+       151.239179
+      ],
+      [
+       -33.890344,
+       151.239228
+      ],
+      [
+       -33.890319,
+       151.239283
+      ],
+      [
+       -33.890144,
+       151.239707
+      ],
+      [
+       -33.890063,
+       151.239883
+      ],
+      [
+       -33.889998,
+       151.24003
+      ],
+      [
+       -33.889883,
+       151.240341
+      ],
+      [
+       -33.889871,
+       151.240375
+      ],
+      [
+       -33.88984,
+       151.240475
+      ],
+      [
+       -33.889749,
+       151.240838
+      ],
+      [
+       -33.889698,
+       151.241074
+      ],
+      [
+       -33.889668,
+       151.241244
+      ],
+      [
+       -33.889683,
+       151.241386
+      ],
+      [
+       -33.889688,
+       151.241459
+      ],
+      [
+       -33.889672,
+       151.241666
+      ],
+      [
+       -33.889677,
+       151.2417
+      ],
+      [
+       -33.889689,
+       151.241725
+      ],
+      [
+       -33.889718,
+       151.241751
+      ],
+      [
+       -33.889739,
+       151.241762
+      ],
+      [
+       -33.889788,
+       151.241775
+      ],
+      [
+       -33.889854,
+       151.241796
+      ],
+      [
+       -33.890076,
+       151.241895
+      ],
+      [
+       -33.890176,
+       151.241943
+      ],
+      [
+       -33.890222,
+       151.242151
+      ],
+      [
+       -33.89045,
+       151.242864
+      ],
+      [
+       -33.890485,
+       151.24298
+      ],
+      [
+       -33.890521,
+       151.243095
+      ],
+      [
+       -33.890542,
+       151.243191
+      ],
+      [
+       -33.890571,
+       151.243312
+      ],
+      [
+       -33.890654,
+       151.243571
+      ],
+      [
+       -33.89089,
+       151.244316
+      ],
+      [
+       -33.891137,
+       151.245136
+      ],
+      [
+       -33.891186,
+       151.245278
+      ],
+      [
+       -33.891236,
+       151.245453
+      ],
+      [
+       -33.891549,
+       151.246545
+      ],
+      [
+       -33.891707,
+       151.247112
+      ],
+      [
+       -33.891799,
+       151.247444
+      ],
+      [
+       -33.89125,
+       151.247535
+      ],
+      [
+       -33.891024,
+       151.247566
+      ],
+      [
+       -33.890859,
+       151.247586
+      ],
+      [
+       -33.890776,
+       151.247601
+      ],
+      [
+       -33.890785,
+       151.247705
+      ],
+      [
+       -33.890819,
+       151.247957
+      ]
+     ],
+     "properties": {
+      "vehicleAccess": [
+       {
+        "height": 0,
+        "halfWidth": 0,
+        "doorWidth": 2000,
+        "attributes": 1342177280,
+        "areaToStay": 0,
+        "areaToMove": 0,
+        "equipments": [
+         {
+          "vehicleEquipment": {
+           "equipmentType": 1,
+           "length": 0,
+           "width": 0,
+           "lengthAtPl": 0,
+           "widthAtPl": 0,
+           "maxWeight": 0
+          }
+         }
+        ]
+       }
+      ],
+      "AVMLowFloorVeh": "1",
+      "PlanLowFloorVehicle": "1",
+      "PlanWheelChairAccess": "1"
+     }
+    }
+   ],
+   "fare": {
+    "tickets": []
+   },
+   "daysOfService": {
+    "rvb": "0000010000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  }
+ ]
+}
