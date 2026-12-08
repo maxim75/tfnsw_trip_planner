@@ -25,8 +25,6 @@ class Transport:
         product_raw = data.get("product")
         product = Product.from_dict(product_raw) if product_raw else None
         mode = TransportMode.from_class(product.product_class) if product else TransportMode.UNKNOWN
-
-        dest = data.get("destination") or {}
         return cls(
             id=data.get("id", ""),
             name=data.get("name", ""),
@@ -35,7 +33,7 @@ class Transport:
             icon_id=data.get("iconId", -1),
             description=data.get("description", ""),
             product=product,
-            destination_name=dest.get("name", "") if dest else "",
+            destination_name=(data.get("destination") or {}).get("name", ""),
             mode=mode,
         )
 

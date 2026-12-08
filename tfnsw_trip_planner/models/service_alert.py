@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 from zoneinfo import ZoneInfo
 
 _SYDNEY_TZ = ZoneInfo("Australia/Sydney")
@@ -19,15 +20,11 @@ class ServiceAlert:
 
     @classmethod
     def from_dict(cls, data: dict) -> ServiceAlert:
-        timestamps = data.get("timestamps") or {}
-        modified_str = timestamps.get("lastModification")
+        modified_str: Any = (data.get("timestamps") or {}).get("lastModification")
+        modified: datetime | None
         try:
-            modified_dt = (
-                datetime.fromisoformat(modified_str.replace("Z", "+00:00"))
-                if modified_str
-                else None
-            )
-            modified = modified_dt.astimezone(_SYDNEY_TZ) if modified_dt else None
+            modified = datetime.fromisoformat(modified_str.replace("Z", "+00:00"))
+            modified = modified.astimezone(_SYDNEY_TZ)
         except (AttributeError, TypeError, ValueError):
             modified = None
 

@@ -21,15 +21,11 @@ class Journey:
 
     @property
     def departure_time(self) -> datetime | None:
-        if self.legs:
-            return self.legs[0].origin.departure_time
-        return None
+        return self.legs[0].origin.departure_time if self.legs else None
 
     @property
     def arrival_time(self) -> datetime | None:
-        if self.legs:
-            return self.legs[-1].destination.arrival_time
-        return None
+        return self.legs[-1].destination.arrival_time if self.legs else None
 
     @property
     def total_duration(self) -> int:
@@ -47,8 +43,7 @@ class Journey:
     @property
     def summary(self) -> str:
         """Human-readable transport mode summary (e.g. 'Train → Ferry')."""
-        modes = [leg.mode.name.replace("_", " ").title() for leg in self.legs]
-        return " → ".join(modes)
+        return " → ".join(leg.mode.name.replace("_", " ").title() for leg in self.legs)
 
     def __repr__(self) -> str:
         mins = self.total_duration // 60

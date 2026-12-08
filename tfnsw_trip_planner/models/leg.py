@@ -33,29 +33,17 @@ class Leg:
     def from_dict(cls, data: dict) -> Leg:
         origin = Stop.from_dict(data.get("origin") or {})
         destination = Stop.from_dict(data.get("destination") or {})
-        transport = Transport.from_dict(data.get("transportation") or {})
-
-        stop_seq = [Stop.from_dict(s) for s in data.get("stopSequence") or []]
-        raw_coords = data.get("coords") or []
-        coords = [c for item in raw_coords if (c := Coordinate.from_list(item))]
-
-        infos = [ServiceAlert.from_dict(a) for a in data.get("infos") or []]
-        hints = [Hint.from_dict(h) for h in data.get("hints") or []]
-
-        props = data.get("properties") or {}
-        is_rt = bool(origin.departure_estimated or destination.arrival_estimated)
-
         return cls(
             duration=data.get("duration") or 0,
             origin=origin,
             destination=destination,
-            transportation=transport,
-            stop_sequence=stop_seq,
-            coords=coords,
-            infos=infos,
-            hints=hints,
-            properties=props,
-            is_realtime=is_rt,
+            transportation=Transport.from_dict(data.get("transportation") or {}),
+            stop_sequence=[Stop.from_dict(s) for s in data.get("stopSequence") or []],
+            coords=[c for item in data.get("coords") or [] if (c := Coordinate.from_list(item))],
+            infos=[ServiceAlert.from_dict(a) for a in data.get("infos") or []],
+            hints=[Hint.from_dict(h) for h in data.get("hints") or []],
+            properties=data.get("properties") or {},
+            is_realtime=bool(origin.departure_estimated or destination.arrival_estimated),
         )
 
     @property
