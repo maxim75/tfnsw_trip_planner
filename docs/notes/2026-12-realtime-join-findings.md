@@ -16,7 +16,7 @@ bus not yet started, Metro/regional trains and the L2 light rail, which live in 
   (identical value in `stopEvents[].properties.AVMSTripID`). Example (bus 422): `"2618621"`;
   train T1: `"142D.959.153.16.A.8.92909447"`; light rail L1: `"48886-1023"`.
 - Trip leg (`trip`): `journeys[].legs[].transportation.properties.RealtimeTripId`
-  (also `...properties.AVMSTripID`). Example (T4 leg): `"602A.959.153.16.T.8.92903128"`.
+  (also `...properties.AVMSTripID`). Example (bus leg, in `tests/fixtures/trip_sample.json`): `"2037329"`; train example from a separate run (T4 leg): `"602A.959.153.16.T.8.92903128"`.
   Walking legs have no `transportation`.
 - Not the join key: `transportation.properties.tripCode` (small int, e.g. `124`) and
   `transportation.properties.gtfsTripId` (e.g. `"3001.nsw-2-T1-W.1.TA.5285.sj2"`). Neither equals
@@ -103,6 +103,6 @@ three zips). `trips.txt` columns include `route_id, trip_id, shape_id, direction
 ## Fixtures
 
 `tests/fixtures/departure_mon_sample.json` (3 bus stop events: normal with occupancy and
-`infos`, FEW_SEATS, cancelled), `trip_sample.json` (1 bus+train journey) and
+`infos`, FEW_SEATS, cancelled), `trip_sample.json` (1 journey with a single bus leg, RealtimeTripId `2037329`) and
 `add_info_sample.json` (3 alerts, `infos.affected` trimmed) are untouched API responses except
 for those trims. They were grepped for the API key: clean.

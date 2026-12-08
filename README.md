@@ -29,6 +29,8 @@ The API key is free. You get one from the TfNSW Open Data portal:
 2. **Create an Application**: from your account menu open **Applications → Create Application**, give it a name, and select the API products you need. At minimum add **Trip Planner**. For live vehicle positions (example 11) also add **Public Transport – Realtime Vehicle Positions**.
 3. **Copy the API key** shown for that application. The same key authenticates every endpoint in this library.
 
+For GTFS timetable downloads (example 12) also add **Public Transport – Timetables – For Realtime**.
+
 > **Note:** Each *API product* must be added to your application separately. If a call returns `401`/`403`, the most common cause is that the relevant product (e.g. Realtime Vehicle Positions) isn't enabled on your key yet.
 
 Pass the key when constructing the client:
@@ -241,16 +243,52 @@ ferries = client.vehicle_positions("ferries/sydneyferries")
 ```
 
 **Filtering by route.** Each feed returns *every* vehicle for that mode (the
-buses feed is ~1,000 vehicles), so filter client-side. `route_id` is formatted
-`<prefix>_<routeShortName>` (e.g. `2510_992`), so match on the suffix:
+buses feed is ~1,000 vehicles), so filter client-side. For buses `route_id` is
+formatted `<prefix>_<routeShortName>` (e.g. `2459_422`), so you can match on the
+suffix. This does **not** hold for trains (`WST_1a`) or light rail (`IWLR-191`).
 
 ```python
 buses = client.vehicle_positions("buses")
 on_992 = [b for b in buses if b.route_id and b.route_id.split("_")[-1] == "992"]
 ```
 
+When you already know the departure, prefer an exact join: a vehicle's `trip_id`
+equals `StopEvent.realtime_trip_id` (and `Leg.realtime_trip_id`), so no route
+matching is needed:
+
+```python
+dep = client.get_departures("10101331")[0]
+vehicle = next((v for v in buses if v.trip_id == dep.realtime_trip_id), None)
+```
+
 > Vehicles without a current GPS fix report `latitude`/`longitude` of `0.0` —
 > filter those out if you're plotting positions.
+
+### 12. Route Outlines from GTFS Timetables
+
+Draw a route's path and stops by joining a departure's `realtime_trip_id` to the
+GTFS static timetable. Needs the **Public Transport – Timetables – For Realtime**
+product on your key. The zip can be tens of MB; it is streamed to disk, and
+`gtfs_static` reads it one CSV row at a time (stdlib only).
+
+```python
+from tfnsw_trip_planner import read_routes, trip_routes
+
+client.download_schedule("lightrail/innerwest", "lr.zip")  # see client.SCHEDULE_PATHS
+
+dep = client.get_departures("204089")[0]
+trip_id = dep.realtime_trip_id
+route_id = trip_routes("lr.zip", {trip_id})[trip_id]
+geo = read_routes("lr.zip", {route_id})[route_id]
+
+shape = geo.shapes[geo.trip_shapes[trip_id]]  # list[Coordinate]
+print(len(shape), "points")
+```
+
+Re-download cheaply with the previous result's `etag` / `last_modified`
+(`None` is returned on HTTP 304). Pass `max_bytes=` to abort oversized downloads
+with `ScheduleTooLargeError`; the server sends no `Content-Length`, so the size
+is not known up front.
 
 ---
 
@@ -260,6 +298,9 @@ on_992 = [b for b in buses if b.route_id and b.route_id.split("_")[-1] == "992"]
 with TripPlannerClient(api_key="YOUR_KEY") as client:
     journeys = client.plan_trip("10101331", "10102027")
 ```
+
+A client wraps one `requests.Session`, so if you run it in a thread pool (for
+example Home Assistant's executor), serialise calls per client.
 
 ---
 
@@ -279,6 +320,7 @@ with TripPlannerClient(api_key="YOUR_KEY") as client:
 | `get_alerts(...)` | Service alerts |
 | `find_nearby(lat, lon, ...)` | POIs near a coordinate |
 | `vehicle_positions(mode, version=None)` | Live vehicle GPS positions (GTFS-Realtime) |
+| `download_schedule(path, dest, *, etag=None, last_modified=None, max_bytes=None)` | Stream a GTFS schedule zip to disk; returns `ScheduleDownload`, or `None` on 304 |
 
 Constructor: `TripPlannerClient(api_key, timeout=30, session=None, *, max_retries=2, backoff_factor=0.5)`.
 
@@ -288,11 +330,15 @@ Constructor: `TripPlannerClient(api_key, timeout=30, session=None, *, max_retrie
 |---|---|
 | `Location` | `id`, `name`, `type`, `coord`, `modes`, `is_best` |
 | `Journey` | `legs`, `departure_time`, `arrival_time`, `total_duration` (seconds, door-to-door), `summary` |
-| `Leg` | `mode`, `origin`, `destination`, `duration`, `stop_sequence`, `coords`, `infos` |
+| `Leg` | `mode`, `origin`, `destination`, `duration`, `stop_sequence`, `coords`, `infos`, `realtime_trip_id`, `is_cancelled`, `occupancy` |
 | `Stop` | `id`, `name`, `departure_time`, `arrival_time`, `wheelchair_access` |
 | `Transport` | `number`, `mode`, `destination_name` |
-| `StopEvent` | `transportation`, `departure_time`, `is_realtime`, `minutes_until_departure` |
-| `ServiceAlert` | `subtitle`, `url`, `affected_stops`, `affected_lines` |
+| `StopEvent` | `transportation`, `departure_time`, `is_realtime`, `minutes_until_departure`, `properties`, `realtime_trip_id`, `is_cancelled`, `occupancy` |
+| `ServiceAlert` | `id`, `priority`, `alert_type`, `subtitle`, `url`, `affected_stops`, `affected_lines`, `validity`, `is_active_between(start, end)` |
+| `ValidityPeriod` | `start`, `end` (alert validity window) |
+| `ScheduleDownload` | `path`, `etag`, `last_modified`, `size` |
+| `RouteGeometry` | `route_id`, `shapes`, `trip_shapes`, `shape_stops` (from `read_routes`) |
+| `StopPoint` | `stop_id`, `name`, `coord` |
 | `TravelInCars` | `number_of_cars`, `from_car`, `to_car`, `message` |
 | `VehiclePosition` | `vehicle_id`, `route_id`, `trip_id`, `latitude`, `longitude`, `bearing`, `speed`, `timestamp`, `coord` |
 
@@ -332,6 +378,8 @@ All exceptions subclass `TripPlannerError`.
 | `NetworkError` | Connection failure, timeout or broken response, after retries |
 | `RateLimitError` | HTTP 429 persists after retries, or `Retry-After` is over 30 s |
 | `APIError` | Any other non-2xx status, an unparseable body, or an API-reported error such as an invalid stop (then `status_code` is 200 and `code` holds the API's error code) |
+
+| `ScheduleTooLargeError` | A `download_schedule` body would exceed `max_bytes` |
 
 Network errors, HTTP 429 and 502/503/504 are retried with exponential backoff
 (`backoff_factor * 2 ** attempt`, honouring `Retry-After`). Set `max_retries=0`
