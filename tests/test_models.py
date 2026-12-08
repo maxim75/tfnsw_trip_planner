@@ -93,8 +93,90 @@ class TestLeg:
         tic = Leg.from_dict(data).travel_in_cars
         assert tic == TravelInCars(number_of_cars=8, from_car=1, to_car=4, message="")
 
+    def test_realtime_trip_cancel_occupancy(self):
+        leg_ = Leg.from_dict(
+            {
+                "isCancelled": True,
+                "transportation": {"properties": {"RealtimeTripId": "T1_9"}},
+                "origin": {"properties": {"occupancy": "MANY_SEATS"}},
+            }
+        )
+        assert leg_.realtime_trip_id == "T1_9"
+        assert leg_.is_cancelled is True
+        assert leg_.occupancy == "MANY_SEATS"
+
+    def test_occupancy_prefers_first_stop_in_sequence(self):
+        leg_ = Leg.from_dict(
+            {
+                "origin": {"properties": {"occupancy": "MANY_SEATS"}},
+                "stopSequence": [{"properties": {"occupancy": "STANDING_ONLY"}}, {}],
+            }
+        )
+        assert leg_.occupancy == "STANDING_ONLY"
+
+    def test_cancelled_via_realtime_status(self):
+        assert Leg.from_dict({"realtimeStatus": ["MONITORED", "TRIP_CANCELLED"]}).is_cancelled
+        assert not Leg.from_dict({"realtimeStatus": None}).is_cancelled
+
+    def test_construct_with_pre_1_6_fields_only(self):
+        from tfnsw_trip_planner.models import Stop, Transport
+
+        leg_ = Leg(
+            duration=60,
+            origin=Stop.from_dict({}),
+            destination=Stop.from_dict({}),
+            transportation=Transport.from_dict({}),
+            stop_sequence=[],
+            coords=[],
+            infos=[],
+            hints=[],
+        )
+        assert leg_.properties == {}
+        assert leg_.realtime_trip_id is None and leg_.is_cancelled is False
+        assert leg_.occupancy is None and leg_.is_realtime is False
+
+    def test_new_fields_absent(self):
+        leg_ = Leg.from_dict({})
+        assert (leg_.realtime_trip_id, leg_.is_cancelled, leg_.occupancy) == (None, False, None)
+
 
 class TestStopEvent:
+    def test_realtime_trip_cancel_occupancy(self):
+        ev = StopEvent.from_dict(
+            {
+                "isCancelled": True,
+                "properties": {"RealtimeTripId": "1234567_20261209_A"},
+                "location": {"properties": {"occupancy": "FEW_SEATS"}},
+            }
+        )
+        assert ev.realtime_trip_id == "1234567_20261209_A"
+        assert ev.is_cancelled is True
+        assert ev.occupancy == "FEW_SEATS"
+
+    def test_cancelled_via_realtime_status(self):
+        assert StopEvent.from_dict({"realtimeStatus": ["TRIP_CANCELLED"]}).is_cancelled
+        assert not StopEvent.from_dict({"realtimeStatus": None}).is_cancelled
+
+    def test_construct_with_pre_1_6_fields_only(self):
+        from tfnsw_trip_planner.models import Stop, Transport
+
+        ev = StopEvent(
+            location=Stop.from_dict({}),
+            transportation=Transport.from_dict({}),
+            departure_planned=None,
+            departure_estimated=None,
+            onwards_locations=[],
+        )
+        assert ev.properties == {}
+        assert ev.realtime_trip_id is None and ev.is_cancelled is False
+        assert ev.occupancy is None
+
+    def test_new_fields_null_tolerant(self):
+        ev = StopEvent.from_dict({"properties": None, "location": {"properties": None}})
+        assert ev.realtime_trip_id is None
+        assert ev.is_cancelled is False
+        assert ev.occupancy is None
+
     def test_estimated_wins_over_planned(self):
         ev = StopEvent.from_dict(
             {
@@ -127,6 +209,11 @@ class TestStopEvent:
 
 
 class TestServiceAlert:
+    def test_properties_exposed(self):
+        a = ServiceAlert.from_dict({"properties": {"announcementType": "serviceChange"}})
+        assert a.properties == {"announcementType": "serviceChange"}
+        assert ServiceAlert.from_dict({"properties": None}).properties == {}
+
     def test_parses_timestamp_and_affected(self):
         alert = ServiceAlert.from_dict(
             {
@@ -144,3 +231,64 @@ class TestServiceAlert:
         for value in ("not a date", 12345):
             alert = ServiceAlert.from_dict({"timestamps": {"lastModification": value}})
             assert alert.last_modification is None
+
+    def test_id_priority_type_validity(self):
+        a = ServiceAlert.from_dict(
+            {
+                "id": "ems-123",
+                "priority": "high",
+                "type": "lineInfo",
+                "timestamps": {
+                    "validity": [{"from": "2026-12-09T19:00:00Z", "to": "2026-12-10T03:00:00Z"}]
+                },
+            }
+        )
+        assert (a.id, a.priority, a.alert_type) == ("ems-123", "high", "lineInfo")
+        assert a.validity[0].start == datetime(2026, 12, 10, 6, 0, tzinfo=SYDNEY)
+        assert a.is_active_between(
+            datetime(2026, 12, 10, 7, tzinfo=SYDNEY), datetime(2026, 12, 10, 9, tzinfo=SYDNEY)
+        )
+        assert not a.is_active_between(
+            datetime(2026, 12, 10, 17, tzinfo=SYDNEY), datetime(2026, 12, 10, 19, tzinfo=SYDNEY)
+        )
+
+    def test_open_ended_validity(self):
+        a = ServiceAlert.from_dict({"timestamps": {"validity": [{"from": "2026-12-01T00:00:00Z"}]}})
+        assert a.validity[0].end is None
+        assert a.is_active_between(
+            datetime(2027, 1, 1, tzinfo=SYDNEY), datetime(2027, 1, 2, tzinfo=SYDNEY)
+        )
+
+    def test_is_open_end_flag_clears_end(self):
+        a = ServiceAlert.from_dict(
+            {
+                "timestamps": {
+                    "validity": [
+                        {
+                            "from": "2026-12-01T00:00:00Z",
+                            "to": "2500-12-31T00:00:00Z",
+                            "isOpenEnd": True,
+                        }
+                    ]
+                }
+            }
+        )
+        assert a.validity[0].end is None
+
+    def test_no_validity_is_active(self):
+        a = ServiceAlert.from_dict({"timestamps": {"validity": None}})
+        assert a.validity == []
+        assert a.is_active_between(
+            datetime(2026, 1, 1, tzinfo=SYDNEY), datetime(2026, 1, 2, tzinfo=SYDNEY)
+        )
+
+    def test_garbled_validity_timestamps(self):
+        a = ServiceAlert.from_dict({"timestamps": {"validity": [{"from": 12345, "to": {"x": 1}}]}})
+        assert a.validity[0].start is None
+        assert a.validity[0].end is None
+
+    def test_non_dict_validity_entries_skipped(self):
+        a = ServiceAlert.from_dict(
+            {"timestamps": {"validity": [None, {"from": "2026-12-01T00:00:00Z"}]}}
+        )
+        assert len(a.validity) == 1

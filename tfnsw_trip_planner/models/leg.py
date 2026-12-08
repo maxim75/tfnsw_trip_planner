@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from .coordinate import Coordinate
@@ -26,24 +26,37 @@ class Leg:
     coords: list[Coordinate]
     infos: list[ServiceAlert]
     hints: list[Hint]
-    properties: dict[str, Any]
-    is_realtime: bool
+    properties: dict[str, Any] = field(default_factory=dict)
+    is_realtime: bool = False
+    realtime_trip_id: str | None = None
+    is_cancelled: bool = False
+    occupancy: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict) -> Leg:
         origin = Stop.from_dict(data.get("origin") or {})
         destination = Stop.from_dict(data.get("destination") or {})
+        transport_props = (data.get("transportation") or {}).get("properties") or {}
+        stop_sequence = [Stop.from_dict(s) for s in data.get("stopSequence") or []]
+        # Occupancy of the boarding stop: first stop in the sequence, else the origin.
+        boarding_props = stop_sequence[0].properties if stop_sequence else {}
         return cls(
             duration=data.get("duration") or 0,
             origin=origin,
             destination=destination,
             transportation=Transport.from_dict(data.get("transportation") or {}),
-            stop_sequence=[Stop.from_dict(s) for s in data.get("stopSequence") or []],
+            stop_sequence=stop_sequence,
             coords=[c for item in data.get("coords") or [] if (c := Coordinate.from_list(item))],
             infos=[ServiceAlert.from_dict(a) for a in data.get("infos") or []],
             hints=[Hint.from_dict(h) for h in data.get("hints") or []],
             properties=data.get("properties") or {},
             is_realtime=bool(origin.departure_estimated or destination.arrival_estimated),
+            realtime_trip_id=transport_props.get("RealtimeTripId") or None,
+            is_cancelled=bool(data.get("isCancelled"))
+            or "TRIP_CANCELLED" in (data.get("realtimeStatus") or []),
+            occupancy=(
+                boarding_props.get("occupancy") or origin.properties.get("occupancy") or None
+            ),
         )
 
     @property

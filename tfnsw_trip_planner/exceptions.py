@@ -36,3 +36,7 @@ class RateLimitError(APIError):
 
 class NetworkError(TripPlannerError):
     """Raised when a network/connectivity error occurs."""
+
+
+class ScheduleTooLargeError(TripPlannerError):
+    """Raised when a schedule download would exceed the caller's ``max_bytes`` limit."""

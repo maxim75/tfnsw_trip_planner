@@ -45,6 +45,8 @@ Line length is 100. ruff does both linting and formatting (black/isort are no lo
 
 **Coordinate format gotcha.** The TfNSW API expects coordinates as `longitude:latitude:EPSG:4326` (lon first). `Coordinate.to_api_string()` and the inline `f"{longitude:.6f}:{latitude:.6f}:EPSG:4326"` strings encode this — don't swap the order.
 
+**GTFS static reader.** [gtfs_static.py](tfnsw_trip_planner/gtfs_static.py) is stdlib-only (`zipfile` + `csv`; no pandas) and streams each zip member one row at a time, because timetable zips are tens of MB. Members are opened with `utf-8-sig` since TfNSW's CSVs start with a BOM that would otherwise corrupt the first header name. `download_schedule` streams to `<dest>.part` and renames on success; the API sends no `Content-Length`, so size is bounded with `max_bytes`, not checked up front.
+
 **Errors and retries.** `_request()` retries network errors and HTTP 429/502/503/504 with exponential backoff (honouring `Retry-After` up to 30 s). After retries, network failures raise `NetworkError`, a persistent 429 raises `RateLimitError` (an `APIError`), and other non-2xx or unparseable responses raise `APIError` (with `status_code`). All subclass `TripPlannerError`.
 
 **HTTP 200 does not mean success.** The trip-planning endpoints report bad input (invalid stop, invalid date) as `{"type": "error"}` entries in `systemMessages` with an empty result list. `_get(..., result_key=...)` raises those as `APIError` (with `code`) only when that list is empty — `stop_finder` emits an "error" (-8011) alongside good results, and "no route found" is a *warning* (-4000) that must still yield `[]`. Pass `result_key` for `trip` and `departure_mon`; not for `stop_finder`.
