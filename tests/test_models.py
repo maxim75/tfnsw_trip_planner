@@ -93,8 +93,51 @@ class TestLeg:
         tic = Leg.from_dict(data).travel_in_cars
         assert tic == TravelInCars(number_of_cars=8, from_car=1, to_car=4, message="")
 
+    def test_realtime_trip_cancel_occupancy(self):
+        leg_ = Leg.from_dict(
+            {
+                "isCancelled": True,
+                "transportation": {"properties": {"RealtimeTripId": "T1_9"}},
+                "origin": {"properties": {"occupancy": "MANY_SEATS"}},
+            }
+        )
+        assert leg_.realtime_trip_id == "T1_9"
+        assert leg_.is_cancelled is True
+        assert leg_.occupancy == "MANY_SEATS"
+
+    def test_occupancy_prefers_first_stop_in_sequence(self):
+        leg_ = Leg.from_dict(
+            {
+                "origin": {"properties": {"occupancy": "MANY_SEATS"}},
+                "stopSequence": [{"properties": {"occupancy": "STANDING_ONLY"}}, {}],
+            }
+        )
+        assert leg_.occupancy == "STANDING_ONLY"
+
+    def test_new_fields_absent(self):
+        leg_ = Leg.from_dict({})
+        assert (leg_.realtime_trip_id, leg_.is_cancelled, leg_.occupancy) == (None, False, None)
+
 
 class TestStopEvent:
+    def test_realtime_trip_cancel_occupancy(self):
+        ev = StopEvent.from_dict(
+            {
+                "isCancelled": True,
+                "properties": {"RealtimeTripId": "1234567_20261209_A"},
+                "location": {"properties": {"occupancy": "FEW_SEATS"}},
+            }
+        )
+        assert ev.realtime_trip_id == "1234567_20261209_A"
+        assert ev.is_cancelled is True
+        assert ev.occupancy == "FEW_SEATS"
+
+    def test_new_fields_null_tolerant(self):
+        ev = StopEvent.from_dict({"properties": None, "location": {"properties": None}})
+        assert ev.realtime_trip_id is None
+        assert ev.is_cancelled is False
+        assert ev.occupancy is None
+
     def test_estimated_wins_over_planned(self):
         ev = StopEvent.from_dict(
             {

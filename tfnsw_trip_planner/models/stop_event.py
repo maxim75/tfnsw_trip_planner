@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 from zoneinfo import ZoneInfo
 
 from .stop import Stop
@@ -31,15 +32,25 @@ class StopEvent:
     departure_planned: datetime | None
     departure_estimated: datetime | None
     onwards_locations: list[dict]
+    properties: dict[str, Any]
+    realtime_trip_id: str | None
+    is_cancelled: bool
+    occupancy: str | None
 
     @classmethod
     def from_dict(cls, data: dict) -> StopEvent:
+        location = Stop.from_dict(data.get("location") or {})
+        props = data.get("properties") or {}
         return cls(
-            location=Stop.from_dict(data.get("location") or {}),
+            location=location,
             transportation=Transport.from_dict(data.get("transportation") or {}),
             departure_planned=_parse_dt(data.get("departureTimePlanned")),
             departure_estimated=_parse_dt(data.get("departureTimeEstimated")),
             onwards_locations=data.get("onwardLocations") or [],
+            properties=props,
+            realtime_trip_id=props.get("RealtimeTripId") or None,
+            is_cancelled=bool(data.get("isCancelled")),
+            occupancy=location.properties.get("occupancy") or None,
         )
 
     @property
