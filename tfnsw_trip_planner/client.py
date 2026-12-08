@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from datetime import datetime
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
@@ -13,12 +15,13 @@ from zoneinfo import ZoneInfo
 import requests
 from requests import Response, Session
 
-from .exceptions import APIError, NetworkError, RateLimitError
+from .exceptions import APIError, NetworkError, RateLimitError, ScheduleTooLargeError
 from .models import (
     Coordinate,
     CyclingProfile,
     Journey,
     Location,
+    ScheduleDownload,
     ServiceAlert,
     StopEvent,
     VehiclePosition,
@@ -28,6 +31,7 @@ logger = logging.getLogger(__name__)
 
 _BASE_URL = "https://api.transport.nsw.gov.au/v1/tp/"
 _GTFS_VEHICLEPOS_URL_TEMPLATE = "https://api.transport.nsw.gov.au/{version}/gtfs/vehiclepos/"
+_GTFS_SCHEDULE_URL = "https://api.transport.nsw.gov.au/v1/gtfs/schedule/"
 _SYDNEY_TZ = ZoneInfo("Australia/Sydney")
 
 _COMMON_PARAMS: dict[str, str] = {
@@ -135,6 +139,17 @@ class TripPlannerClient:
     ...     destination_id="10102027",
     ... )
     """
+
+    #: GTFS schedule zip paths verified live (HEAD 200). ``schedule/complete`` does not exist.
+    SCHEDULE_PATHS: tuple[str, ...] = (
+        "sydneytrains",
+        "metro",
+        "buses",
+        "buses/SBSC006",
+        "buses/ReplacementBus",
+        "ferries/sydneyferries",
+        "lightrail/innerwest",
+    )
 
     def __init__(
         self,
@@ -616,6 +631,89 @@ class TripPlannerClient:
         except Exception as exc:  # protobuf raises DecodeError
             raise APIError(f"Failed to parse GTFS-Realtime feed: {exc}") from exc
         return [p for e in feed.entity if (p := VehiclePosition.from_entity(e))]
+
+    def download_schedule(
+        self,
+        path: str,
+        dest: str | os.PathLike[str],
+        *,
+        etag: str | None = None,
+        last_modified: str | None = None,
+        max_bytes: int | None = None,
+        chunk_size: int = 1 << 20,
+    ) -> ScheduleDownload | None:
+        """Stream a GTFS schedule zip to *dest* without holding it in memory.
+
+        *path* is a schedule path such as ``"sydneytrains"`` (see
+        :attr:`SCHEDULE_PATHS`). The body is written to ``<dest>.part`` and renamed
+        to *dest* only once complete, so a failure never leaves a partial *dest*.
+
+        Pass the previous ``etag`` / ``last_modified`` to make the request
+        conditional; ``None`` is returned on HTTP 304 (nothing written).
+
+        The server sends no ``Content-Length``, so the size is unknown up front:
+        *max_bytes* aborts the download (and removes the partial file) with
+        :class:`ScheduleTooLargeError` once that many bytes would be exceeded.
+
+        The streamed body is attempted once (no retries); retrying is the caller's call.
+
+        Raises
+        ------
+        NetworkError, APIError, RateLimitError, ScheduleTooLargeError
+        """
+        url = _GTFS_SCHEDULE_URL + path
+        headers: dict[str, str] = {}
+        if etag:
+            headers["If-None-Match"] = etag
+        if last_modified:
+            headers["If-Modified-Since"] = last_modified
+        dest_path = Path(dest)
+        part = dest_path.with_name(dest_path.name + ".part")
+        logger.debug("GET (stream) %s", url)
+        response: Response | None = None
+        try:
+            try:
+                response = self._session.get(
+                    url, headers=headers, stream=True, timeout=self.timeout
+                )
+                if response.status_code == 304:
+                    return None
+                if response.status_code == 429:
+                    raise RateLimitError(
+                        f"Rate limit or quota exceeded: {response.text[:200]}",
+                        retry_after=_retry_after(response),
+                    )
+                if not response.ok:
+                    raise APIError(
+                        f"API error {response.status_code}: {response.text[:200]}",
+                        status_code=response.status_code,
+                    )
+                size = 0
+                with open(part, "wb") as fh:
+                    for chunk in response.iter_content(chunk_size=chunk_size):
+                        if not chunk:
+                            continue
+                        size += len(chunk)
+                        if max_bytes is not None and size > max_bytes:
+                            raise ScheduleTooLargeError(
+                                f"Schedule '{path}' exceeds the {max_bytes}-byte limit"
+                            )
+                        fh.write(chunk)
+                os.replace(part, dest_path)
+            except requests.RequestException as exc:
+                raise _network_error(exc, self.timeout) from exc
+        except BaseException:
+            part.unlink(missing_ok=True)
+            raise
+        finally:
+            if response is not None:
+                response.close()
+        return ScheduleDownload(
+            path=dest_path,
+            etag=response.headers.get("ETag"),
+            last_modified=response.headers.get("Last-Modified"),
+            size=size,
+        )
 
     def close(self) -> None:
         """Close the underlying HTTP session."""

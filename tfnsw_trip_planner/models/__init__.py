@@ -7,6 +7,7 @@ from .journey import Journey
 from .leg import Leg
 from .location import Location
 from .product import Product
+from .schedule_download import ScheduleDownload
 from .service_alert import ServiceAlert
 from .stop import Stop
 from .stop_event import StopEvent
@@ -26,6 +27,7 @@ __all__ = [
     "Product",
     "Transport",
     "Stop",
+    "ScheduleDownload",
     "ServiceAlert",
     "Hint",
     "TravelInCars",

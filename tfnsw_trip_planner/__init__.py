@@ -1,7 +1,13 @@
 """TfNSW Trip Planner API - Python Client Library"""
 
 from .client import TripPlannerClient
-from .exceptions import APIError, NetworkError, RateLimitError, TripPlannerError
+from .exceptions import (
+    APIError,
+    NetworkError,
+    RateLimitError,
+    ScheduleTooLargeError,
+    TripPlannerError,
+)
 from .gtfs_static import RouteGeometry, StopPoint, read_routes, simplify_line, trip_routes
 from .models import (
     Coordinate,
@@ -9,6 +15,7 @@ from .models import (
     Journey,
     Leg,
     Location,
+    ScheduleDownload,
     ServiceAlert,
     Stop,
     StopEvent,
@@ -24,6 +31,7 @@ __all__ = [
     "Journey",
     "Leg",
     "StopEvent",
+    "ScheduleDownload",
     "ServiceAlert",
     "Stop",
     "Transport",
@@ -36,6 +44,7 @@ __all__ = [
     "APIError",
     "RateLimitError",
     "NetworkError",
+    "ScheduleTooLargeError",
     "RouteGeometry",
     "StopPoint",
     "read_routes",

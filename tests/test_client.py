@@ -13,6 +13,7 @@ from tfnsw_trip_planner import (
     APIError,
     NetworkError,
     RateLimitError,
+    ScheduleTooLargeError,
     TransportMode,
     TripPlannerClient,
     TripPlannerError,
@@ -29,8 +30,11 @@ class FakeResponse:
         status_code: int = 200,
         headers: dict[str, str] | None = None,
         text: str | None = None,
+        chunks: list[bytes | Exception] | None = None,
     ) -> None:
         self._payload = payload
+        self._chunks = chunks or []
+        self.closed = False
         self.status_code = status_code
         self.headers = headers or {}
         self.text = text if text is not None else repr(payload)
@@ -39,6 +43,15 @@ class FakeResponse:
     @property
     def ok(self) -> bool:
         return 200 <= self.status_code < 400
+
+    def iter_content(self, chunk_size: int = 1) -> Any:
+        for chunk in self._chunks:
+            if isinstance(chunk, Exception):
+                raise chunk
+            yield chunk
+
+    def close(self) -> None:
+        self.closed = True
 
     def json(self) -> Any:
         if isinstance(self._payload, Exception):
@@ -54,8 +67,23 @@ class FakeSession:
         self.queue = list(responses)
         self.calls: list[dict[str, Any]] = []
 
-    def get(self, url: str, params: dict[str, Any] | None = None, timeout: Any = None) -> Any:
-        self.calls.append({"url": url, "params": params or {}, "timeout": timeout})
+    def get(
+        self,
+        url: str,
+        params: dict[str, Any] | None = None,
+        timeout: Any = None,
+        headers: dict[str, str] | None = None,
+        stream: bool = False,
+    ) -> Any:
+        self.calls.append(
+            {
+                "url": url,
+                "params": params or {},
+                "timeout": timeout,
+                "headers": headers or {},
+                "stream": stream,
+            }
+        )
         item = self.queue.pop(0)
         if isinstance(item, Exception):
             raise item
@@ -398,3 +426,91 @@ class TestLifecycle:
         with TripPlannerClient(api_key="k", session=session) as c:
             assert "TripPlannerClient" in repr(c)
         assert closed == [True]
+
+
+# ---------------------------------------------------------------------------
+# Streaming schedule download
+# ---------------------------------------------------------------------------
+
+
+class TestSchedule:
+    def test_download_streams_and_returns_meta(self, tmp_path):
+        c = make_client(
+            FakeResponse(
+                chunks=[b"PK", b"\x03\x04"],
+                headers={"ETag": '"abc"', "Last-Modified": "Tue, 08 Dec 2026 00:00:00 GMT"},
+            )
+        )
+        out = c.download_schedule("buses", tmp_path / "b.zip")
+        assert out is not None
+        assert out.size == 4 and out.etag == '"abc"'
+        assert out.last_modified == "Tue, 08 Dec 2026 00:00:00 GMT"
+        assert out.path == tmp_path / "b.zip"
+        assert (tmp_path / "b.zip").read_bytes() == b"PK\x03\x04"
+        assert session_of(c).calls[-1]["url"].endswith("/gtfs/schedule/buses")
+        assert session_of(c).calls[-1]["stream"] is True
+        assert [p.name for p in tmp_path.iterdir()] == ["b.zip"]
+
+    def test_not_modified_returns_none(self, tmp_path):
+        c = make_client(FakeResponse(status_code=304))
+        out = c.download_schedule(
+            "buses", tmp_path / "b.zip", etag='"abc"', last_modified="Tue, 08 Dec 2026"
+        )
+        assert out is None
+        headers = session_of(c).calls[-1]["headers"]
+        assert headers["If-None-Match"] == '"abc"'
+        assert headers["If-Modified-Since"] == "Tue, 08 Dec 2026"
+        assert not (tmp_path / "b.zip").exists()
+
+    def test_no_conditional_headers_by_default(self, tmp_path):
+        c = make_client(FakeResponse(chunks=[b"x"]))
+        c.download_schedule("buses", tmp_path / "b.zip")
+        assert session_of(c).calls[-1]["headers"] == {}
+
+    def test_interrupted_leaves_no_file(self, tmp_path):
+        c = make_client(FakeResponse(chunks=[b"PK", requests.ConnectionError("reset")]))
+        with pytest.raises(NetworkError):
+            c.download_schedule("buses", tmp_path / "b.zip")
+        assert list(tmp_path.iterdir()) == []
+
+    def test_interrupted_keeps_existing_dest(self, tmp_path):
+        dest = tmp_path / "b.zip"
+        dest.write_bytes(b"old")
+        c = make_client(FakeResponse(chunks=[b"PK", requests.ConnectionError("reset")]))
+        with pytest.raises(NetworkError):
+            c.download_schedule("buses", dest)
+        assert dest.read_bytes() == b"old"
+        assert [p.name for p in tmp_path.iterdir()] == ["b.zip"]
+
+    def test_connect_error_maps_to_network_error(self, tmp_path):
+        c = make_client(requests.ConnectionError("down"))
+        with pytest.raises(NetworkError):
+            c.download_schedule("buses", tmp_path / "b.zip")
+        assert len(session_of(c).calls) == 1  # no retry for the streamed body
+
+    def test_http_error_maps_to_api_error(self, tmp_path):
+        c = make_client(FakeResponse(status_code=404, text="nope"))
+        with pytest.raises(APIError) as exc:
+            c.download_schedule("nope", tmp_path / "b.zip")
+        assert exc.value.status_code == 404
+        assert list(tmp_path.iterdir()) == []
+
+    def test_429_maps_to_rate_limit_error(self, tmp_path):
+        c = make_client(FakeResponse(status_code=429, text="slow"))
+        with pytest.raises(RateLimitError):
+            c.download_schedule("buses", tmp_path / "b.zip")
+
+    def test_too_large_aborts_and_cleans_up(self, tmp_path):
+        c = make_client(FakeResponse(chunks=[b"PK", b"\x03\x04"]))
+        with pytest.raises(ScheduleTooLargeError):
+            c.download_schedule("buses", tmp_path / "b.zip", max_bytes=3)
+        assert list(tmp_path.iterdir()) == []
+
+    def test_max_bytes_exact_fit_succeeds(self, tmp_path):
+        c = make_client(FakeResponse(chunks=[b"PK", b"\x03\x04"]))
+        out = c.download_schedule("buses", tmp_path / "b.zip", max_bytes=4)
+        assert out is not None and out.size == 4
+
+    def test_schedule_paths_listed(self):
+        assert "lightrail/innerwest" in TripPlannerClient.SCHEDULE_PATHS
+        assert "sydneytrains" in TripPlannerClient.SCHEDULE_PATHS
