@@ -89,13 +89,9 @@ def _network_error(exc: requests.RequestException, timeout: float) -> NetworkErr
 
 
 def _raise_for_system_errors(data: dict[str, Any], status_code: int) -> None:
-    """Raise :class:`APIError` if the body carries ``systemMessages`` errors.
+    """Raise :class:`APIError` for ``{"type": "error"}`` entries in ``systemMessages``.
 
-    The trip-planning endpoints answer HTTP 200 even for invalid input and
-    report the problem as ``{"type": "error", ...}`` system messages. Only call
-    this when the expected result list is empty: the API also emits "error"
-    messages alongside perfectly good results. "No route found" is a warning,
-    not an error, so it still yields an empty list rather than an exception.
+    The API answers 200 for invalid input. Only call this when the result list is empty.
     """
     messages = data.get("systemMessages") or []
     errors = [m for m in messages if isinstance(m, dict) and m.get("type") == "error"]
@@ -113,14 +109,6 @@ def _raise_for_system_errors(data: dict[str, Any], status_code: int) -> None:
 class TripPlannerClient:
     """
     Python client for the Transport for NSW Trip Planning APIs.
-
-    Wraps the following endpoints:
-      - stop_finder   : Search for stops, POIs and addresses.
-      - trip          : Plan a journey between two locations.
-      - departure_mon : List upcoming departures from a stop.
-      - add_info      : Retrieve service alerts.
-      - coord         : Find nearby stops / POIs by coordinate.
-      - gtfs/vehiclepos : Live vehicle positions (GTFS-Realtime).
 
     Parameters
     ----------
@@ -165,10 +153,6 @@ class TripPlannerClient:
         self.backoff_factor = backoff_factor
         self._session = session or requests.Session()
         self._session.headers.update({"Authorization": f"apikey {api_key}"})
-
-    # ------------------------------------------------------------------
-    # Low-level HTTP helpers
-    # ------------------------------------------------------------------
 
     def _request(self, url: str, params: dict[str, Any] | None = None) -> Response:
         """GET *url* with retries, raising on network errors and non-2xx responses."""
@@ -232,14 +216,6 @@ class TripPlannerClient:
             _raise_for_system_errors(data, response.status_code)
         return data
 
-    def _get_bytes(self, url: str) -> bytes:
-        """Perform a GET request and return the raw response body."""
-        return self._request(url).content
-
-    # ------------------------------------------------------------------
-    # Stop Finder API
-    # ------------------------------------------------------------------
-
     def find_stop(
         self,
         query: str,
@@ -268,10 +244,8 @@ class TripPlannerClient:
         list[Location]
             Locations sorted by ``match_quality`` (best first).
         """
-        # Always query with type_sf=any — the API silently returns zero results
-        # when a specific type is passed for free-text queries. Filter client-side.
-        # No result_key here: stop_finder emits an "error" (-8011) system
-        # message even on successful searches.
+        # type_sf=any because a specific type returns nothing for free text; filter below.
+        # No result_key: stop_finder emits an "error" (-8011) even on success.
         data = self._get(
             "stop_finder",
             {
@@ -303,14 +277,7 @@ class TripPlannerClient:
         Equivalent to ``find_stop(query)[0]`` with ``isBest`` priority.
         """
         locations = self.find_stop(query)
-        for loc in locations:
-            if loc.is_best:
-                return loc
-        return locations[0] if locations else None
-
-    # ------------------------------------------------------------------
-    # Trip Planner API
-    # ------------------------------------------------------------------
+        return next((loc for loc in locations if loc.is_best), locations[0] if locations else None)
 
     def plan_trip(
         self,
@@ -459,10 +426,6 @@ class TripPlannerClient:
         data = self._get("trip", params, result_key="journeys")
         return [Journey.from_dict(j) for j in data.get("journeys") or []]
 
-    # ------------------------------------------------------------------
-    # Departure API
-    # ------------------------------------------------------------------
-
     def get_departures(
         self,
         stop_id: str,
@@ -509,10 +472,6 @@ class TripPlannerClient:
         data = self._get("departure_mon", params, result_key="stopEvents")
         return [StopEvent.from_dict(e) for e in data.get("stopEvents") or []]
 
-    # ------------------------------------------------------------------
-    # Service Alert API
-    # ------------------------------------------------------------------
-
     def get_alerts(
         self,
         *,
@@ -537,9 +496,7 @@ class TripPlannerClient:
         list[ServiceAlert]
         """
         dt = _to_sydney(when or datetime.now(tz=_SYDNEY_TZ))
-        params: dict[str, Any] = {
-            "filterDateValid": dt.strftime("%d-%m-%Y"),
-        }
+        params: dict[str, Any] = {"filterDateValid": dt.strftime("%d-%m-%Y")}
         if current_only:
             params["filterPublicationStatus"] = "current"
         if stop_id:
@@ -551,10 +508,6 @@ class TripPlannerClient:
         if not current_only:
             alerts_raw += infos.get("historic") or []
         return [ServiceAlert.from_dict(a) for a in alerts_raw]
-
-    # ------------------------------------------------------------------
-    # Coordinate Request API
-    # ------------------------------------------------------------------
 
     #: Valid ``type_1`` values for :meth:`find_nearby`.
     NEARBY_TYPES: tuple[str, ...] = (
@@ -586,15 +539,7 @@ class TripPlannerClient:
         radius_m : int
             Search radius in metres (default 500).
         type_1 : str
-            Location type filter. Valid values (see ``NEARBY_TYPES``):
-
-            - ``"GIS_POINT"``       — generic points of interest (default)
-            - ``"STOP"``            — all public transport stops
-            - ``"POI"``             — points of interest
-            - ``"BUS_POINT"``       — bus stops only
-            - ``"TRAIN_POINT"``     — train stations only
-            - ``"FERRY_POINT"``     — ferry wharves only
-            - ``"LIGHTRAIL_POINT"`` — light rail stops only
+            Location type filter, one of ``NEARBY_TYPES`` (default ``"GIS_POINT"``).
         draw_class : int, optional
             Draw class filter (e.g. ``74`` for Opal resellers).
 
@@ -602,9 +547,8 @@ class TripPlannerClient:
         -------
         list[Location]
         """
-        coord_str = Coordinate(latitude=latitude, longitude=longitude).to_api_string()
         params: dict[str, Any] = {
-            "coord": coord_str,
+            "coord": Coordinate(latitude=latitude, longitude=longitude).to_api_string(),
             "type_1": type_1,
             "radius_1": radius_m,
             "inclFilter": 1,
@@ -614,10 +558,6 @@ class TripPlannerClient:
 
         data = self._get("coord", params)
         return [Location.from_dict(loc) for loc in data.get("locations") or []]
-
-    # ------------------------------------------------------------------
-    # GTFS-Realtime Vehicle Positions API
-    # ------------------------------------------------------------------
 
     #: Common ``mode`` values for :meth:`vehicle_positions`. Any path accepted
     #: by the ``gtfs/vehiclepos/`` endpoint works; region bus feeds take a
@@ -634,41 +574,25 @@ class TripPlannerClient:
         "sydneytrains",
     )
 
-    #: Feeds TfNSW has superseded with a v2 endpoint. Per the Open Data portal,
-    #: "the real-time feed for Sydney Trains, Metro, and Inner West Light Rail
-    #: has been superseded by version 2". These 404 on v1, so they are requested
-    #: from v2 automatically. ``metro`` is not listed here: it answers on both,
-    #: and defaulting it to v1 keeps existing behaviour unchanged. Pass
-    #: ``version="v2"`` to reach the newer metro feed.
+    #: Feeds TfNSW superseded with v2; they 404 on v1, so v2 is requested automatically.
+    #: ``metro`` answers on both and stays on v1 by default; pass ``version="v2"`` for
+    #: the newer metro feed.
     VEHICLE_POSITION_V2_MODES: frozenset[str] = frozenset({"sydneytrains", "lightrail/innerwest"})
 
     def vehicle_positions(self, mode: str, *, version: str | None = None) -> list[VehiclePosition]:
         """
         Fetch live vehicle positions from the GTFS-Realtime feed.
 
-        This returns each vehicle's current GPS location (latitude/longitude,
-        bearing, speed) as reported by the vehicle, unlike the Trip Planner
-        endpoints which only return real-time *timing* estimates.
-
-        Requires the optional ``gtfs-realtime-bindings`` dependency::
-
-            pip install tfnsw-trip-planner[realtime]
-
-        Note that the GTFS-Realtime Vehicle Positions API is a separate product
-        on the TfNSW Open Data portal — you must subscribe to it (the same API
-        key is used).
+        Returns each vehicle's reported GPS location, not timing estimates.
+        Requires ``pip install tfnsw-trip-planner[realtime]``.
 
         Parameters
         ----------
         mode : str
-            Feed to query, appended to the ``vehiclepos/`` endpoint. See
-            ``VEHICLE_POSITION_MODES`` for common values (e.g. ``"buses"``,
-            ``"sydneytrains"``, ``"ferries/sydneyferries"``).
+            Feed path under ``vehiclepos/``; see ``VEHICLE_POSITION_MODES``.
         version : str, optional
-            API version to request, ``"v1"`` or ``"v2"``. Defaults to v2 for the
-            feeds in ``VEHICLE_POSITION_V2_MODES`` and v1 for everything else,
-            which is what the endpoints actually serve. Pass it explicitly to
-            override, e.g. ``version="v2"`` for the newer ``metro`` feed.
+            ``"v1"`` or ``"v2"``. Defaults to v2 for ``VEHICLE_POSITION_V2_MODES``,
+            otherwise v1.
 
         Returns
         -------
@@ -685,20 +609,13 @@ class TripPlannerClient:
         feed_path = mode.strip("/")
         if version is None:
             version = "v2" if feed_path in self.VEHICLE_POSITION_V2_MODES else "v1"
-        base = _GTFS_VEHICLEPOS_URL_TEMPLATE.format(version=version)
-        raw = self._get_bytes(base + feed_path)
+        url = _GTFS_VEHICLEPOS_URL_TEMPLATE.format(version=version) + feed_path
         feed = gtfs_realtime_pb2.FeedMessage()
         try:
-            feed.ParseFromString(raw)
+            feed.ParseFromString(self._request(url).content)
         except Exception as exc:  # protobuf raises DecodeError
             raise APIError(f"Failed to parse GTFS-Realtime feed: {exc}") from exc
-
-        positions = [VehiclePosition.from_entity(e) for e in feed.entity]
-        return [p for p in positions if p is not None]
-
-    # ------------------------------------------------------------------
-    # Convenience helpers
-    # ------------------------------------------------------------------
+        return [p for e in feed.entity if (p := VehiclePosition.from_entity(e))]
 
     def close(self) -> None:
         """Close the underlying HTTP session."""

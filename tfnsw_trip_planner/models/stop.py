@@ -16,8 +16,7 @@ def _parse_dt(s: str | None) -> datetime | None:
     if not s:
         return None
     try:
-        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
-        return dt.astimezone(_SYDNEY_TZ)
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(_SYDNEY_TZ)
     except (ValueError, TypeError):
         return None
 
@@ -40,18 +39,16 @@ class Stop:
     @classmethod
     def from_dict(cls, data: dict) -> Stop:
         props = data.get("properties") or {}
-        wc = props.get("WheelchairAccess", "false")
-        coord_raw = data.get("coord")
         return cls(
             id=str(data.get("id", "")),
             name=data.get("name", ""),
             disassembled_name=data.get("disassembledName", ""),
-            coord=Coordinate.from_list(coord_raw) if coord_raw else None,
+            coord=Coordinate.from_list(data.get("coord")),
             departure_planned=_parse_dt(data.get("departureTimePlanned")),
             departure_estimated=_parse_dt(data.get("departureTimeEstimated")),
             arrival_planned=_parse_dt(data.get("arrivalTimePlanned")),
             arrival_estimated=_parse_dt(data.get("arrivalTimeEstimated")),
-            wheelchair_access=wc == "true",
+            wheelchair_access=props.get("WheelchairAccess") == "true",
             properties=props,
         )
 

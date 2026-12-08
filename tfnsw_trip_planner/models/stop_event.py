@@ -17,8 +17,7 @@ def _parse_dt(s: str | None) -> datetime | None:
     if not s:
         return None
     try:
-        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
-        return dt.astimezone(_SYDNEY_TZ)
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(_SYDNEY_TZ)
     except (ValueError, TypeError):
         return None
 
@@ -59,12 +58,11 @@ class StopEvent:
         return None
 
     def travel_in_cars(self) -> list[TravelInCars]:
-        result = []
-        for loc in self.onwards_locations:
-            tic = TravelInCars.from_properties(loc.get("properties") or {})
-            if tic:
-                result.append(tic)
-        return result
+        return [
+            tic
+            for loc in self.onwards_locations
+            if (tic := TravelInCars.from_properties(loc.get("properties") or {}))
+        ]
 
     def __repr__(self) -> str:
         mins = self.minutes_until_departure

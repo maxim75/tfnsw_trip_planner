@@ -29,15 +29,12 @@ class Location:
 
     @classmethod
     def from_dict(cls, data: dict) -> Location:
-        coord_raw = data.get("coord")
         parent_raw = data.get("parent")
         props = data.get("properties") or {}
 
         # The coord API returns sparse top-level fields; fall back to properties.
         raw_id = str(data.get("id") or props.get("STOP_GLOBAL_ID") or props.get("stopId") or "")
-        # Same top-level-first ordering as the id above: stop_finder returns the
-        # name as data["name"] ("Circular Quay, Sydney"), while the coord API
-        # omits it and supplies STOP_NAME_WITH_PLACE in properties instead.
+        # stop_finder sends "name"; the coord API only has STOP_NAME_WITH_PLACE.
         raw_name = (
             data.get("name")
             or props.get("STOP_NAME_WITH_PLACE")
@@ -48,12 +45,11 @@ class Location:
         # modes: top-level list wins; fall back to STOP_MOT_LIST (e.g. "1,4,5,9")
         raw_modes: list[int] = data.get("modes") or []
         if not raw_modes:
-            mot_str = props.get("STOP_MOT_LIST", "")
-            if mot_str:
-                try:
-                    raw_modes = [int(x) for x in str(mot_str).split(",") if x.strip()]
-                except ValueError:
-                    raw_modes = []
+            try:
+                mot = str(props.get("STOP_MOT_LIST") or "")
+                raw_modes = [int(x) for x in mot.split(",") if x.strip()]
+            except ValueError:
+                raw_modes = []
 
         distance_raw = props.get("distance")
         try:
@@ -67,7 +63,7 @@ class Location:
             type=LocationType(data.get("type", "unknown"))
             if data.get("type") in LocationType._value2member_map_
             else LocationType.UNKNOWN,
-            coord=Coordinate.from_list(coord_raw) if coord_raw else None,
+            coord=Coordinate.from_list(data.get("coord")),
             modes=raw_modes,
             match_quality=data.get("matchQuality") or 0,
             is_best=bool(data.get("isBest")),
