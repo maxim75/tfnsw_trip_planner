@@ -95,7 +95,9 @@ three zips). `trips.txt` columns include `route_id, trip_id, shape_id, direction
   `{from, to, isOpenEnd}`, `timestamps.creation`, `timestamps.lastModification`,
   `timestamps.expiration`.
 - Other keys on an alert: `affected` (`lines`, `stops`), `infoLinks[]`, `properties`,
-  `subtitle`, `content`, `url`, `urlText`. Stop events also carry `infos[]` with the same shape
+  `subtitle`, `content`, `url`, `urlText`. `properties` is now exposed as
+  `ServiceAlert.properties`; `tests/fixtures/add_info_sample.json` has `AlertCause`: `unknown`
+  and `announcementType`: `serviceChange`. Stop events also carry `infos[]` with the same shape
   (`timestamps.creation`, `priority`, `id`, `version`, `type`, `properties`).
 - `infos.affected` at the top level is a very large aggregate (1588 lines, 165 stops); the
   fixture trims it to 2 entries each.

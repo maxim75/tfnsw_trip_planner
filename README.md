@@ -276,13 +276,14 @@ from tfnsw_trip_planner import read_routes, trip_routes
 
 client.download_schedule("lightrail/innerwest", "lr.zip")  # see client.SCHEDULE_PATHS
 
-dep = client.get_departures("204089")[0]  # 204089 is a light rail stop (Lilyfield)
-trip_id = dep.realtime_trip_id
+deps = client.get_departures("204089")  # 204089 is a light rail stop (Lilyfield)
+trip_id = deps[0].realtime_trip_id if deps else None
 route_id = trip_routes("lr.zip", {trip_id}).get(trip_id) if trip_id else None
 if route_id:  # skip unmonitored departures and trips missing from the zip
     geo = read_routes("lr.zip", {route_id})[route_id]
-    shape = geo.shapes[geo.trip_shapes[trip_id]]  # list[Coordinate]
-    print(len(shape), "points")
+    shape_id = geo.trip_shapes.get(trip_id)  # None if the trip has no shape
+    if shape_id:
+        print(len(geo.shapes[shape_id]), "points")  # list[Coordinate]
 ```
 
 Re-download cheaply with the previous result's `etag` / `last_modified`
@@ -300,7 +301,9 @@ with TripPlannerClient(api_key="YOUR_KEY") as client:
 ```
 
 A client wraps one `requests.Session`, so if you run it in a thread pool (for
-example Home Assistant's executor), serialise calls per client.
+example Home Assistant's executor), serialise calls per client. Schedule downloads
+can take minutes, so use a separate client for `download_schedule` so it does not
+block polling. Concurrent downloads to the same `dest` are not supported.
 
 ---
 
@@ -385,7 +388,7 @@ All exceptions subclass `TripPlannerError`.
 
 | Exception | Raised when |
 |---|---|
-| `NetworkError` | Connection failure, timeout or broken response, after retries |
+| `NetworkError` | Connection failure, timeout or broken response, after retries (or on the first failure for `download_schedule`) |
 | `RateLimitError` | HTTP 429 persists after retries, or `Retry-After` is over 30 s |
 | `APIError` | Any other non-2xx status, an unparseable body, or an API-reported error such as an invalid stop (then `status_code` is 200 and `code` holds the API's error code) |
 | `ScheduleTooLargeError` | A `download_schedule` body would exceed `max_bytes` |
