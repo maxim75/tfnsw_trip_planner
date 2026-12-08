@@ -187,3 +187,53 @@ class TestServiceAlert:
         for value in ("not a date", 12345):
             alert = ServiceAlert.from_dict({"timestamps": {"lastModification": value}})
             assert alert.last_modification is None
+
+    def test_id_priority_type_validity(self):
+        a = ServiceAlert.from_dict(
+            {
+                "id": "ems-123",
+                "priority": "high",
+                "type": "lineInfo",
+                "timestamps": {
+                    "validity": [{"from": "2026-12-09T19:00:00Z", "to": "2026-12-10T03:00:00Z"}]
+                },
+            }
+        )
+        assert (a.id, a.priority, a.alert_type) == ("ems-123", "high", "lineInfo")
+        assert a.validity[0].start == datetime(2026, 12, 10, 6, 0, tzinfo=SYDNEY)
+        assert a.is_active_between(
+            datetime(2026, 12, 10, 7, tzinfo=SYDNEY), datetime(2026, 12, 10, 9, tzinfo=SYDNEY)
+        )
+        assert not a.is_active_between(
+            datetime(2026, 12, 10, 17, tzinfo=SYDNEY), datetime(2026, 12, 10, 19, tzinfo=SYDNEY)
+        )
+
+    def test_open_ended_validity(self):
+        a = ServiceAlert.from_dict({"timestamps": {"validity": [{"from": "2026-12-01T00:00:00Z"}]}})
+        assert a.validity[0].end is None
+        assert a.is_active_between(
+            datetime(2027, 1, 1, tzinfo=SYDNEY), datetime(2027, 1, 2, tzinfo=SYDNEY)
+        )
+
+    def test_is_open_end_flag_clears_end(self):
+        a = ServiceAlert.from_dict(
+            {
+                "timestamps": {
+                    "validity": [
+                        {
+                            "from": "2026-12-01T00:00:00Z",
+                            "to": "2500-12-31T00:00:00Z",
+                            "isOpenEnd": True,
+                        }
+                    ]
+                }
+            }
+        )
+        assert a.validity[0].end is None
+
+    def test_no_validity_is_active(self):
+        a = ServiceAlert.from_dict({"timestamps": {"validity": None}})
+        assert a.validity == []
+        assert a.is_active_between(
+            datetime(2026, 1, 1, tzinfo=SYDNEY), datetime(2026, 1, 2, tzinfo=SYDNEY)
+        )

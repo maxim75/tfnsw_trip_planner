@@ -13,6 +13,7 @@ from .stop_event import StopEvent
 from .stop_parent import StopParent
 from .transport import Transport
 from .travel_in_cars import TravelInCars
+from .validity_period import ValidityPeriod
 from .vehicle_position import VehiclePosition
 
 __all__ = [
@@ -31,5 +32,6 @@ __all__ = [
     "Leg",
     "Journey",
     "StopEvent",
+    "ValidityPeriod",
     "VehiclePosition",
 ]

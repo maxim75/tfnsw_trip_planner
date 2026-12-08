@@ -13,6 +13,7 @@ from .models import (
     StopEvent,
     Transport,
     TransportMode,
+    ValidityPeriod,
     VehiclePosition,
 )
 
@@ -28,6 +29,7 @@ __all__ = [
     "Coordinate",
     "CyclingProfile",
     "TransportMode",
+    "ValidityPeriod",
     "VehiclePosition",
     "TripPlannerError",
     "APIError",

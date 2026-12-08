@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from tfnsw_trip_planner import Leg, StopEvent, TransportMode
+from tfnsw_trip_planner import Leg, ServiceAlert, StopEvent, TransportMode
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -20,3 +20,9 @@ def test_trip_fixture_has_leg_trip_id():
     data = json.loads((FIX / "trip_sample.json").read_text())
     legs = [Leg.from_dict(leg) for j in data["journeys"] for leg in j["legs"]]
     assert any(leg.realtime_trip_id for leg in legs if leg.mode != TransportMode.WALK)
+
+
+def test_alert_fixture_parses():
+    data = json.loads((FIX / "add_info_sample.json").read_text())
+    alerts = [ServiceAlert.from_dict(a) for a in data["infos"]["current"]]
+    assert alerts and all(a.id for a in alerts)
