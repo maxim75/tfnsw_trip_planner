@@ -276,13 +276,13 @@ from tfnsw_trip_planner import read_routes, trip_routes
 
 client.download_schedule("lightrail/innerwest", "lr.zip")  # see client.SCHEDULE_PATHS
 
-dep = client.get_departures("204089")[0]
+dep = client.get_departures("204089")[0]  # 204089 is a light rail stop (Lilyfield)
 trip_id = dep.realtime_trip_id
-route_id = trip_routes("lr.zip", {trip_id})[trip_id]
-geo = read_routes("lr.zip", {route_id})[route_id]
-
-shape = geo.shapes[geo.trip_shapes[trip_id]]  # list[Coordinate]
-print(len(shape), "points")
+route_id = trip_routes("lr.zip", {trip_id}).get(trip_id) if trip_id else None
+if route_id:  # skip unmonitored departures and trips missing from the zip
+    geo = read_routes("lr.zip", {route_id})[route_id]
+    shape = geo.shapes[geo.trip_shapes[trip_id]]  # list[Coordinate]
+    print(len(shape), "points")
 ```
 
 Re-download cheaply with the previous result's `etag` / `last_modified`
@@ -321,6 +321,16 @@ example Home Assistant's executor), serialise calls per client.
 | `find_nearby(lat, lon, ...)` | POIs near a coordinate |
 | `vehicle_positions(mode, version=None)` | Live vehicle GPS positions (GTFS-Realtime) |
 | `download_schedule(path, dest, *, etag=None, last_modified=None, max_bytes=None)` | Stream a GTFS schedule zip to disk; returns `ScheduleDownload`, or `None` on 304 |
+
+### GTFS static helpers
+
+Stdlib-only readers for a schedule zip from `download_schedule` (also exported from the package).
+
+| Function | Description |
+|---|---|
+| `trip_routes(zip_path, trip_ids)` | Map each `trip_id` to its `route_id`; unknown ids are absent |
+| `read_routes(zip_path, route_ids, *, max_points=200)` | Read shapes, trip-to-shape links and ordered stops per route; returns `dict[route_id, RouteGeometry]` |
+| `simplify_line(points, max_points)` | Reduce a list of `Coordinate` to at most `max_points`, keeping the first and last |
 
 Constructor: `TripPlannerClient(api_key, timeout=30, session=None, *, max_retries=2, backoff_factor=0.5)`.
 
@@ -378,7 +388,6 @@ All exceptions subclass `TripPlannerError`.
 | `NetworkError` | Connection failure, timeout or broken response, after retries |
 | `RateLimitError` | HTTP 429 persists after retries, or `Retry-After` is over 30 s |
 | `APIError` | Any other non-2xx status, an unparseable body, or an API-reported error such as an invalid stop (then `status_code` is 200 and `code` holds the API's error code) |
-
 | `ScheduleTooLargeError` | A `download_schedule` body would exceed `max_bytes` |
 
 Network errors, HTTP 429 and 502/503/504 are retried with exponential backoff
