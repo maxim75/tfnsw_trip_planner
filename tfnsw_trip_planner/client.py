@@ -660,6 +660,8 @@ class TripPlannerClient:
         Raises
         ------
         NetworkError, APIError, RateLimitError, ScheduleTooLargeError
+        OSError
+            If *dest*'s directory is missing or unwritable. Also a single attempt.
         """
         url = _GTFS_SCHEDULE_URL + path
         headers: dict[str, str] = {}

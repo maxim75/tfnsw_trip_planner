@@ -114,6 +114,27 @@ class TestLeg:
         )
         assert leg_.occupancy == "STANDING_ONLY"
 
+    def test_cancelled_via_realtime_status(self):
+        assert Leg.from_dict({"realtimeStatus": ["MONITORED", "TRIP_CANCELLED"]}).is_cancelled
+        assert not Leg.from_dict({"realtimeStatus": None}).is_cancelled
+
+    def test_construct_with_pre_1_6_fields_only(self):
+        from tfnsw_trip_planner.models import Stop, Transport
+
+        leg_ = Leg(
+            duration=60,
+            origin=Stop.from_dict({}),
+            destination=Stop.from_dict({}),
+            transportation=Transport.from_dict({}),
+            stop_sequence=[],
+            coords=[],
+            infos=[],
+            hints=[],
+        )
+        assert leg_.properties == {}
+        assert leg_.realtime_trip_id is None and leg_.is_cancelled is False
+        assert leg_.occupancy is None and leg_.is_realtime is False
+
     def test_new_fields_absent(self):
         leg_ = Leg.from_dict({})
         assert (leg_.realtime_trip_id, leg_.is_cancelled, leg_.occupancy) == (None, False, None)
@@ -131,6 +152,24 @@ class TestStopEvent:
         assert ev.realtime_trip_id == "1234567_20261209_A"
         assert ev.is_cancelled is True
         assert ev.occupancy == "FEW_SEATS"
+
+    def test_cancelled_via_realtime_status(self):
+        assert StopEvent.from_dict({"realtimeStatus": ["TRIP_CANCELLED"]}).is_cancelled
+        assert not StopEvent.from_dict({"realtimeStatus": None}).is_cancelled
+
+    def test_construct_with_pre_1_6_fields_only(self):
+        from tfnsw_trip_planner.models import Stop, Transport
+
+        ev = StopEvent(
+            location=Stop.from_dict({}),
+            transportation=Transport.from_dict({}),
+            departure_planned=None,
+            departure_estimated=None,
+            onwards_locations=[],
+        )
+        assert ev.properties == {}
+        assert ev.realtime_trip_id is None and ev.is_cancelled is False
+        assert ev.occupancy is None
 
     def test_new_fields_null_tolerant(self):
         ev = StopEvent.from_dict({"properties": None, "location": {"properties": None}})
@@ -170,6 +209,11 @@ class TestStopEvent:
 
 
 class TestServiceAlert:
+    def test_properties_exposed(self):
+        a = ServiceAlert.from_dict({"properties": {"announcementType": "serviceChange"}})
+        assert a.properties == {"announcementType": "serviceChange"}
+        assert ServiceAlert.from_dict({"properties": None}).properties == {}
+
     def test_parses_timestamp_and_affected(self):
         alert = ServiceAlert.from_dict(
             {

@@ -92,3 +92,28 @@ def test_simplify_keeps_ends_and_limit():
 def test_simplify_short_line_unchanged():
     pts = [Coordinate(latitude=-33.8, longitude=151.0), Coordinate(latitude=-33.9, longitude=151.1)]
     assert simplify_line(pts, 200) == pts
+
+
+def test_shape_shared_by_two_routes_goes_to_both(tmp_path):
+    path = tmp_path / "shared.zip"
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.writestr("routes.txt", "route_id\nWST_1a\nWST_1b\n")
+        zf.writestr(
+            "trips.txt",
+            "route_id,service_id,trip_id,shape_id\nWST_1a,s,t1,SH\nWST_1b,s,t2,SH\n",
+        )
+        zf.writestr(
+            "shapes.txt",
+            "shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence\n"
+            "SH,-33.80,151.00,1\nSH,-33.81,151.01,2\n",
+        )
+        zf.writestr(
+            "stop_times.txt",
+            "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n"
+            "t1,08:00:00,08:00:00,A,1\nt2,09:00:00,09:00:00,A,1\n",
+        )
+        zf.writestr("stops.txt", "stop_id,stop_name,stop_lat,stop_lon\nA,Stop A,-33.80,151.00\n")
+    geo = read_routes(path, {"WST_1a", "WST_1b"})
+    for rid in ("WST_1a", "WST_1b"):
+        assert len(geo[rid].shapes["SH"]) == 2
+        assert [s.name for s in geo[rid].shape_stops["SH"]] == ["Stop A"]

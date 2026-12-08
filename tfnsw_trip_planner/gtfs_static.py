@@ -70,7 +70,7 @@ def read_routes(
     if not wanted:
         return result
     with zipfile.ZipFile(zip_path) as zf:
-        shape_route: dict[str, str] = {}
+        shape_routes: dict[str, set[str]] = {}
         shape_first_trip: dict[str, str] = {}
         with _rows(zf, "trips.txt") as rows:
             for row in rows:
@@ -82,17 +82,17 @@ def read_routes(
                 if not shape_id:
                     continue
                 geo.trip_shapes[row["trip_id"]] = shape_id
-                shape_route.setdefault(shape_id, route_id)
+                shape_routes.setdefault(shape_id, set()).add(route_id)
                 shape_first_trip.setdefault(shape_id, row["trip_id"])
         if not result:
             return result
 
         raw_points: dict[str, list[tuple[int, Coordinate]]] = {}
-        if shape_route:
+        if shape_routes:
             with _rows(zf, "shapes.txt") as rows:
                 for row in rows:
                     shape_id = row["shape_id"]
-                    if shape_id in shape_route:
+                    if shape_id in shape_routes:
                         raw_points.setdefault(shape_id, []).append(
                             (
                                 int(row["shape_pt_sequence"]),
@@ -104,9 +104,9 @@ def read_routes(
                         )
         for shape_id, pts in raw_points.items():
             pts.sort(key=lambda p: p[0])
-            result[shape_route[shape_id]].shapes[shape_id] = simplify_line(
-                [c for _, c in pts], max_points
-            )
+            simplified = simplify_line([c for _, c in pts], max_points)
+            for rid in shape_routes[shape_id]:
+                result[rid].shapes[shape_id] = simplified
         del raw_points
 
         trip_shape = {trip: shape for shape, trip in shape_first_trip.items()}
@@ -137,9 +137,9 @@ def read_routes(
         for trip_id, seq in stop_seq.items():
             shape_id = trip_shape[trip_id]
             seq.sort(key=lambda s: s[0])
-            result[shape_route[shape_id]].shape_stops[shape_id] = [
-                stop_info[sid] for _, sid in seq if sid in stop_info
-            ]
+            stops_for_shape = [stop_info[sid] for _, sid in seq if sid in stop_info]
+            for rid in shape_routes[shape_id]:
+                result[rid].shape_stops[shape_id] = list(stops_for_shape)
     return result
 
 

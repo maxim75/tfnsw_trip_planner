@@ -435,13 +435,13 @@ class TestLifecycle:
 
 class TestSchedule:
     def test_download_streams_and_returns_meta(self, tmp_path):
-        c = make_client(
-            FakeResponse(
-                chunks=[b"PK", b"\x03\x04"],
-                headers={"ETag": '"abc"', "Last-Modified": "Tue, 08 Dec 2026 00:00:00 GMT"},
-            )
+        resp = FakeResponse(
+            chunks=[b"PK", b"\x03\x04"],
+            headers={"ETag": '"abc"', "Last-Modified": "Tue, 08 Dec 2026 00:00:00 GMT"},
         )
+        c = make_client(resp)
         out = c.download_schedule("buses", tmp_path / "b.zip")
+        assert resp.closed is True
         assert out is not None
         assert out.size == 4 and out.etag == '"abc"'
         assert out.last_modified == "Tue, 08 Dec 2026 00:00:00 GMT"
@@ -452,11 +452,13 @@ class TestSchedule:
         assert [p.name for p in tmp_path.iterdir()] == ["b.zip"]
 
     def test_not_modified_returns_none(self, tmp_path):
-        c = make_client(FakeResponse(status_code=304))
+        resp = FakeResponse(status_code=304)
+        c = make_client(resp)
         out = c.download_schedule(
             "buses", tmp_path / "b.zip", etag='"abc"', last_modified="Tue, 08 Dec 2026"
         )
         assert out is None
+        assert resp.closed is True
         headers = session_of(c).calls[-1]["headers"]
         assert headers["If-None-Match"] == '"abc"'
         assert headers["If-Modified-Since"] == "Tue, 08 Dec 2026"

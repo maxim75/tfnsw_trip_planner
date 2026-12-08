@@ -23,6 +23,7 @@ class ServiceAlert:
     priority: str = ""
     alert_type: str = ""
     validity: list[ValidityPeriod] = field(default_factory=list)
+    properties: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, data: dict) -> ServiceAlert:
@@ -44,6 +45,7 @@ class ServiceAlert:
             id=data.get("id") or "",
             priority=data.get("priority") or "",
             alert_type=data.get("type") or "",
+            properties=data.get("properties") or {},
             validity=[
                 ValidityPeriod.from_dict(v)
                 for v in (data.get("timestamps") or {}).get("validity") or []
