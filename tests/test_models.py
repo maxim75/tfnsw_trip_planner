@@ -237,3 +237,14 @@ class TestServiceAlert:
         assert a.is_active_between(
             datetime(2026, 1, 1, tzinfo=SYDNEY), datetime(2026, 1, 2, tzinfo=SYDNEY)
         )
+
+    def test_garbled_validity_timestamps(self):
+        a = ServiceAlert.from_dict({"timestamps": {"validity": [{"from": 12345, "to": {"x": 1}}]}})
+        assert a.validity[0].start is None
+        assert a.validity[0].end is None
+
+    def test_non_dict_validity_entries_skipped(self):
+        a = ServiceAlert.from_dict(
+            {"timestamps": {"validity": [None, {"from": "2026-12-01T00:00:00Z"}]}}
+        )
+        assert len(a.validity) == 1

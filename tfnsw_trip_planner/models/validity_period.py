@@ -14,7 +14,7 @@ def _parse_dt(s: str | None) -> datetime | None:
         return None
     try:
         return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(_SYDNEY_TZ)
-    except (ValueError, TypeError):
+    except (AttributeError, ValueError, TypeError):
         return None
 
 

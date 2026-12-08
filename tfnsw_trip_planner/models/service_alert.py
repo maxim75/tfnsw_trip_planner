@@ -47,11 +47,15 @@ class ServiceAlert:
             validity=[
                 ValidityPeriod.from_dict(v)
                 for v in (data.get("timestamps") or {}).get("validity") or []
+                if isinstance(v, dict)
             ],
         )
 
     def is_active_between(self, start: datetime, end: datetime) -> bool:
-        """True if any validity period overlaps [start, end); no periods means active."""
+        """True if any validity period overlaps [start, end); no periods means active.
+
+        start and end must be timezone-aware.
+        """
         if not self.validity:
             return True
         return any(
