@@ -2,6 +2,7 @@
 
 from .client import TripPlannerClient
 from .exceptions import APIError, NetworkError, RateLimitError, TripPlannerError
+from .gtfs_static import RouteGeometry, StopPoint, read_routes, simplify_line, trip_routes
 from .models import (
     Coordinate,
     CyclingProfile,
@@ -35,6 +36,11 @@ __all__ = [
     "APIError",
     "RateLimitError",
     "NetworkError",
+    "RouteGeometry",
+    "StopPoint",
+    "read_routes",
+    "simplify_line",
+    "trip_routes",
 ]
 
 __version__ = "1.5.1"
