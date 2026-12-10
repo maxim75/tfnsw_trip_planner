@@ -78,3 +78,29 @@ class TestLocationFromDict:
 
     def test_unknown_type_does_not_raise(self):
         assert Location.from_dict({"type": "nonsense"}).type is LocationType.UNKNOWN
+
+
+class TestLocationModes:
+    def test_top_level_modes(self):
+        location = Location.from_dict({"type": "stop", "modes": [1, 5]})
+
+        assert location.modes == [1, 5]
+
+    def test_product_classes_when_modes_missing(self):
+        # Some responses list a stop's product classes as "productClasses".
+        location = Location.from_dict({"type": "stop", "productClasses": [4, 9]})
+
+        assert location.modes == [4, 9]
+
+    def test_modes_win_over_product_classes(self):
+        location = Location.from_dict({"modes": [5], "productClasses": [1]})
+
+        assert location.modes == [5]
+
+    def test_stop_mot_list_is_the_last_resort(self):
+        location = Location.from_dict(COORD_ENTRY)
+
+        assert location.modes == [1, 4, 5, 9]
+
+    def test_no_modes_is_an_empty_list(self):
+        assert Location.from_dict(STOP_FINDER_ENTRY).modes == []
