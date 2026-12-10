@@ -42,8 +42,9 @@ class Location:
             or ""
         )
 
-        # modes: top-level list wins; fall back to STOP_MOT_LIST (e.g. "1,4,5,9")
-        raw_modes: list[int] = data.get("modes") or []
+        # modes: top-level "modes" wins, then "productClasses" (both lists of
+        # product classes); fall back to STOP_MOT_LIST (e.g. "1,4,5,9")
+        raw_modes: list[int] = data.get("modes") or data.get("productClasses") or []
         if not raw_modes:
             try:
                 mot = str(props.get("STOP_MOT_LIST") or "")
